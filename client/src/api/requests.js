@@ -1,7 +1,7 @@
 import api from "./api";
 
-export const login = async () => await api.get();
-export const signup = async () => await api.post();
+export const login = async () => await api.get("/users/login");
+export const signup = async () => await api.post("/users/signup");
 export const getMyAccount = async () => await api.get();
 export const deleteMyAccount = async () => await api.delete();
 export const updateMe = async () => await api.post();

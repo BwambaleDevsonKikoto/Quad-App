@@ -1,9 +1,13 @@
 import axios from "axios";
+
+const apiUrl = import.meta.env.VITE_ENV === "development" ?
+  import.meta.env.VITE_API_DEV_URL :
+  import.meta.env.VITE_API_PROD_URL;
+
 const api = axios.create({
-  baseURL: meta.VITE.BASE_URL,
+  baseURL: apiUrl,
   headers: {
     Accept: "application/json",
-    // Authorization: `Bearer `,
   },
 });
 
@@ -13,11 +17,11 @@ function handleRes(response) {
 function handleReq(request) {
   return request;
 }
-function handleEror(error) {
+function handleError(error) {
   return Promise.reject(error);
 }
-api.interceptors.request.use(handleReq, handleEror);
+api.interceptors.request.use(handleReq, handleError);
 
-api.interceptors.response.use(handleRes, handleEror);
+api.interceptors.response.use(handleRes, handleError);
 
 export default api;

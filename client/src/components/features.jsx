@@ -6,9 +6,9 @@ function Features() {
     <section className="mt-12">
       <section id="features" className="py-16 px-8">
         <h1 className="text-4xl text-center">
-          Get your hands on the best quad has to offer wholey.
+          Get your hands on the best quad has to offer wholly.
         </h1>
-        <p className="text-xl py-3">
+        <p className="text-xl py-1 px-4 text-center ">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae, sint
           atque temporibus delectus maiores porro perspiciatis at dolores
           tempora et.

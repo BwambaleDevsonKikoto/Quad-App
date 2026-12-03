@@ -10,8 +10,8 @@ function Signup() {
       description="Get started by simply signing up in a few simple steps."
     >
       <Form legendText={"Signup"}>
-        <Input type="email" name="emal" labelText={"Enter your email"} />
-        <Input type="password" name="emal" labelText={"Enter your password"} />
+        <Input type="email" name="email" labelText={"Enter your email"} />
+        <Input type="password" name="password" labelText={"Enter your password"} />
         <Input
           type="password"
           name="passwordConfirm"

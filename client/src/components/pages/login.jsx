@@ -7,11 +7,11 @@ function Login() {
   return (
     <PageWrapper
       title="Login to Quad"
-      description="Login to continue to your dashboard and enjoy  Quad wholey."
+      description="Welcome back,login to continue."
     >
       <Form legendText={"Login"}>
-        <Input type="email" name="emal" labelText={"Enter your email"} />
-        <Input type="password" name="emal" labelText={"Enter your password"} />
+        <Input type="email" name="email" labelText={"Enter your email"} />
+        <Input type="password" name="password" labelText={"Enter your password"} />
         <InputSubmit />
       </Form>
       <div className="grid grid-cols-1 sm:grid-cols-4 my-2 ">
