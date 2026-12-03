@@ -1,9 +1,17 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useSelector } from "react-redux";
 import Footer from "../footer";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../dashboardUi/sidebar";
 import Navbar from "../sharedUi/navbar";
+import { toast } from "react-toastify";
 function Dashboard() {
+  const { user } = useSelector((state) => state.account);
+  useEffect(() => {
+    toast.info(`Welcome back ${user.userName?.split(" ")[0]}!`, {
+      autoClose: 2500,
+    });
+  }, []);
   return (
     <div className="p-2 mt-12">
       <Navbar isLogedIn={true} />

@@ -2,7 +2,6 @@ import React from "react";
 import Footer from "../footer";
 import { ActionBtn } from "./buttons";
 import { useNavigate } from "react-router-dom";
-import { use } from "motion/react-m";
 function PageWrapper({ children, title, description, isBack = true }) {
   const navigate = useNavigate();
   return (
@@ -24,7 +23,15 @@ function PageWrapper({ children, title, description, isBack = true }) {
             onClick={navigate}
             input={-1}
             text={"Go back"}
-            styles="absolute top-10 left-10"
+            styles="absolute top-10 left-10 hover:scale-100"
+          />
+        )}
+        {isBack && (
+          <ActionBtn
+            onClick={navigate}
+            input={"/"}
+            text={"Home"}
+            styles="absolute top-10 right-10 hover:scale-100"
           />
         )}
       </div>

@@ -1,10 +1,38 @@
 import api from "./api";
 
-export const login = async () => await api.get("/users/login");
-export const signup = async () => await api.post("/users/signup");
+export const httpLogin = async ({ email, password }) => {
+  const { data } = await api.post("/users/login", { email, password });
+  return data;
+};
+
+export const httpSignup = async ({
+  userName,
+  email,
+  password,
+  passwordConfirm,
+}) => {
+  const { data } = await api.post("/users/signup", {
+    userName,
+    email,
+    password,
+    passwordConfirm,
+  });
+  return data;
+};
+// updatePassword
+export const httpUpdatePassword = async ({
+  currentPassword,
+  newPassword,
+  newPasswordConfirm,
+}) =>
+  await api.patch("/users/updatePassword", {
+    currentPassword,
+    newPassword,
+    newPasswordConfirm,
+  });
+export const updateMe = async () => await api.post();
 export const getMyAccount = async () => await api.get();
 export const deleteMyAccount = async () => await api.delete();
-export const updateMe = async () => await api.post();
 export const changeProfilePhoto = async () => await api.post();
 export const updateUser = async () => await api.post();
 export const createUser = async () => await api.post();

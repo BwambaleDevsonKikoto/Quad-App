@@ -16,9 +16,10 @@ export function Input({ type, name, labelText, styles }) {
   );
 }
 
-export function InputSubmit({ value }) {
+export function InputSubmit({ value, errorMessage }) {
   return (
     <div className="my-2">
+      <p className="text-red-700 p-1 my-2">{errorMessage}</p>
       <input
         type="submit"
         value={value ? value : "Submit"}

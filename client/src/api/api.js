@@ -1,13 +1,16 @@
 import axios from "axios";
 
-const apiUrl = import.meta.env.VITE_ENV === "development" ?
-  import.meta.env.VITE_API_DEV_URL :
-  import.meta.env.VITE_API_PROD_URL;
+const apiUrl =
+  import.meta.env.VITE_ENV === "development"
+    ? import.meta.env.VITE_API_DEV_URL
+    : import.meta.env.VITE_API_PROD_URL;
 
 const api = axios.create({
   baseURL: apiUrl,
+  timeout: 10000,
+  withCredentials: true,
   headers: {
-    Accept: "application/json",
+    "Content-Type": "application/json",
   },
 });
 
