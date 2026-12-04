@@ -1,14 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import { InputSubmit, Input } from "./inputs";
-function Generator() {
+import { toast } from "react-toastify";
+
+function Generator({ format, httpAction, createdType, handleGeneratedText }) {
+  const [errorMessage, setErrorMessage] = useState("");
+  const handleErrors = (error) => setErrorMessage(error);
+
+  const handleSubmit = async (e) => {
+    try {
+      e.preventDefault();
+      const textValue = e.target[1].value;
+      const fileData = await httpAction({ text: textValue, format });
+
+      handleGeneratedText(fileData);
+
+      toast.success(`${createdType} generated`, {
+        autoClose: 750,
+      });
+      handleErrors("");
+    } catch (error) {
+      toast.error(`${createdType} generation failed`);
+      handleErrors(error.response.data?.message);
+    }
+  };
   return (
-    <form className="mx-5">
+    <form onSubmit={handleSubmit} className="mx-5">
       <Input
         type="text"
         styles="rounded-lg"
         labelText={"Type  text or paste link here"}
       />
-      <InputSubmit value="Generate" />
+      <InputSubmit
+        errorMessage={errorMessage}
+        value={`Generate ${createdType}`}
+      />
     </form>
   );
 }

@@ -15,9 +15,11 @@ const api = axios.create({
 });
 
 function handleRes(response) {
+  console.log(response);
   return response;
 }
 function handleReq(request) {
+  console.log(request);
   return request;
 }
 function handleError(error) {

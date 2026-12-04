@@ -64,7 +64,7 @@ export function ActionBtnImgIconSm({ imgSrc, onClick, text, styles, input }) {
     <button
       type="button"
       onClick={() => onClick(input ? input : null)}
-      className={`cursor-pointer bg-accent text-primary text-sm rounded-4xl p-1 ms-2  hover:bg-charcoal-600 hover:text-primary  ${styles}`}
+      className={`cursor-pointer border-2 border-charcoal-700 bg-accent/70 text-primary text-sm rounded-4xl p-1 ms-2   ${styles}`}
     >
       <img src={imgSrc} alt={text} className="inline mx-1" />
       <span>{text}</span>

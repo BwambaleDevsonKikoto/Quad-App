@@ -3,7 +3,7 @@ const catchAsync = require("../utils/catchAsync");
 const AppError = require("../utils/appError");
 const { createToken, verifyToken } = require("../utils/jwt.util");
 const crypto = require("crypto");
-// const Email=require("../services/email")
+const Email = require("../services/email");
 const sendToken = function (res, user, statusCode = 200) {
   const cookieOpts = {
     expires: new Date(
@@ -46,7 +46,7 @@ const signUp = catchAsync(async function (req, res, next) {
     email,
   });
   const url = `${req.protocol}://${req.get("host")}/me`;
-  // await Email(newUser,url).sendWelcome()
+  // await new Email(newUser, url).sendWelcome();
   return sendToken(res, newUser, 200);
 });
 
@@ -126,7 +126,7 @@ const forgotPassword = catchAsync(async function (req, res, next) {
   try {
     // Emailing user with reset token
     const resetUrl = `${req.protocol}://${req.get("host")}/api/v2/users/resetPassword/${resetToken}`;
-    // await  new Email(user,resetUrl).sendRecovery()
+    // await new Email(user, resetUrl).sendRecovery();
     return res.status(200).json({
       resetToken,
       status: "Success",

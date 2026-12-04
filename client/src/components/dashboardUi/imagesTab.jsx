@@ -52,21 +52,21 @@ function ImagesTab() {
           imgSrc="/tools/resize.svg"
           onClick={handleCurrentImgTab}
           text="Resize"
-          styles={` ${currentImgTab === "resize" ? "bg-charcoal-700" : ""}`}
+          styles={` ${currentImgTab === "resize" ? "bg-charcoal-700 text-primary" : ""}`}
           input="resize"
         />
         <ActionBtnImgIconSm
           imgSrc="/tools/convert.svg"
           onClick={handleCurrentImgTab}
           text="Convert"
-          styles={` ${currentImgTab === "convert" ? "bg-charcoal-700" : ""}`}
+          styles={` ${currentImgTab === "convert" ? "bg-charcoal-700 text-primary" : ""}`}
           input="convert"
         />
         <ActionBtnImgIconSm
           imgSrc="/tools/filters.svg"
           onClick={handleCurrentImgTab}
           text="Enhance"
-          styles={` ${currentImgTab === "enhance" ? "bg-charcoal-700" : ""}`}
+          styles={` ${currentImgTab === "enhance" ? "bg-charcoal-700 text-primary" : ""}`}
           input="enhance"
         />
       </div>

@@ -38,9 +38,12 @@ export const updateUser = async () => await api.post();
 export const createUser = async () => await api.post();
 export const forgotPassword = async () => await api.post();
 export const resetPassword = async () => await api.get();
-export const createQr = async () => await api.post();
-export const scanQr = async () => await api.post();
-export const createBarcode = async () => await api.get();
-export const resize = async () => await api.post();
-export const enhance = async () => await api.post();
-export const convert = async () => await api.post();
+
+// TOOLS
+export const httpCreateQr = async ({ text, format = "png" }) =>
+  await api.post(`/qrcodes/create?format=${format}`, { text });
+export const httpScanQr = async () => await api.post("/qrcodes/read");
+export const createBarcode = async () => await api.get("/barcodes/create");
+export const resize = async () => await api.post("/images/resize");
+export const enhance = async () => await api.post("/images/enhance");
+export const convert = async () => await api.post("/images/convert");
