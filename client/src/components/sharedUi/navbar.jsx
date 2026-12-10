@@ -15,17 +15,22 @@ function Navbar() {
           />
         </Link>
       </div>
-      {isLoggedin ? (
+      {isLoggedin ? (<div className="w-full flex justify-end items-center">
+        <Link
+          to="/dashboard"
+          className=" me-5 flex justify-start items-center px-2 py-1 bg-accent rounded-4xl "
+        > <img src="/nav/dashboard-white.svg" className="size-8 inline"/><span className="font-bold text-primary"> Dashboard</span></Link>
         <Link
           to="/dashboard/profile"
-          className="size-12 hover:bg-charcoal-300 rounded-full border border-accent"
+          className="size-10 hover:bg-charcoal-100 rounded-full"
         >
           <img
-            src={user.photo ? user.photo : "/photo.jpg"}
-            className="w-full h-full rounded-full border-2 border-lavender"
+            src={user.photo ? user.photo : "/nav/profile.svg"}
+            className="w-full h-full"
             alt={user.userName}
           />
         </Link>
+      </div>
       ) : (
         <div className="flex justify-end items-center">
           <NavLinkBtn to="/login" text={"Login"} />

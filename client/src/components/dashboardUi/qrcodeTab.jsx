@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Generator from "../sharedUi/generator";
 import FileViewer from "../sharedUi/FileViewer";
 import FileUploader from "../sharedUi/fileUploader";
@@ -10,17 +10,30 @@ function QrcodeTab() {
   const [qrcodeText, setQrcodeText] = useState(
     "Your scanned qr code info will appear here after scanning",
   );
+  const [imgSrc, setImgSrc] = useState("");
   const [formatToGenerate, setFormatToGenerate] = useState("png");
-  const [file, setFile] = useState("");
+  const handleGenerationFormat = (format) => {
+    setFormatToGenerate(format);
+  };
+
   const handleCurrentQrTab = (tab) => {
     setCurrentQrTab(tab);
   };
-  const handleGeneratedFile = (data) => {
-    setFile(data);
+  const handleGeneratedFile = (blob) => {
+    const blobUrl = URL.createObjectURL(blob);
+    setImgSrc(blobUrl);
+    console.log("BLOB URL", blobUrl, "Blob", blob);
   };
-  const handleGenerationFormat = (format) => {
-    setFormatToGenerate();
-  };
+  const handleQrcodeScannedText = (data) => {
+    console.log(data)
+setQrcodeText(data.qrcCodeText)
+}
+  useEffect(() => {
+    return () => {
+      URL.revokeObjectURL(imgSrc);
+    };
+  }, [handleGeneratedFile, imgSrc]);
+
   return (
     <>
       <div className="my-3">
@@ -46,22 +59,28 @@ function QrcodeTab() {
               format={formatToGenerate}
               httpAction={httpCreateQr}
               createdType={"Qrcode"}
-              handleGeneratedText={handleGeneratedFile}
+              handleGeneratedFile={handleGeneratedFile}
             />
             <FileViewer
-              imgSrc={file}
+              imgSrc={imgSrc}
               dummyImgSrc="/tools/qr-code.svg"
               generated={"Qrcode"}
+              format={formatToGenerate}
             />
           </>
         )}
         {currentQrTab === "scan" && (
           <>
-            <FileUploader />
-            <div className="p-5 h-full place-content-center place-items-center">
-              <p className="qr-code-text  rounded-2xl bg-accent/25 p-3 border-2 border-lavender">
+            <FileUploader inputValueText={"Upload and scan"}  handleHttpReq={httpScanQr} handleHttpRes={handleQrcodeScannedText} />
+            <div className="p-5  size-80 w-auto">
+              <h2 className="text-2xl mb-2">Qrcode scanned information</h2>
+              <div className="w-full rounded-xl bg-accent/25 p-3 border-2 border-lavender">
+              <p className="qr-code-text text-xl w-full">
                 {qrcodeText}
-              </p>
+                </p>
+
+              </div>
+              <button className="ms-auto bg-accent  text-primary py-1 px-2  text-xl rounded-3xl my-2 cursor-pointer hover:bg-green-500 duration-100 active:scale-95" >Copy</button>
             </div>
           </>
         )}

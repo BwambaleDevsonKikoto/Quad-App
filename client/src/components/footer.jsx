@@ -8,7 +8,7 @@ function Footer() {
           <BiCopyright className="text-primary size-5 inline" />
         </span>{" "}
         <span className="text-primary">
-          <b>{new Date().getFullYear()} </b> All rights reserved. Built with ❤❤❤
+           Quad <b>{new Date().getFullYear()} </b> All rights reserved. Built with ❤❤❤
           by <strong>Bwambale Devson Kikoto</strong>
         </span>
       </p>

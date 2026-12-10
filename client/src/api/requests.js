@@ -40,10 +40,30 @@ export const forgotPassword = async () => await api.post();
 export const resetPassword = async () => await api.get();
 
 // TOOLS
-export const httpCreateQr = async ({ text, format = "png" }) =>
-  await api.post(`/qrcodes/create?format=${format}`, { text });
-export const httpScanQr = async () => await api.post("/qrcodes/read");
-export const createBarcode = async () => await api.get("/barcodes/create");
-export const resize = async () => await api.post("/images/resize");
-export const enhance = async () => await api.post("/images/enhance");
-export const convert = async () => await api.post("/images/convert");
+export const httpCreateQr = async ({ text, format = "png" }) => {
+  return await api.post(
+    `/qrcodes/create?format=${format}`,
+    { text },
+    { responseType: "blob" },
+  );
+};
+export const httpCreateBarcode = async ({text,format="png"}) => await api.post(`/barcodes/create?format=${format}`,{text},
+  { responseType: "blob" },
+);
+export const httpScanQr = async (formData, uploadTrack) => await api.post("/qrcodes/read", formData, {
+  onUploadProgress: (e) => {
+    if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
+}});
+
+export const httpResize = async (formData,uploadTrack,width=50,height=50) => await api.post(`/images/resize?width=${width}&height=${height}`, formData, {
+  onUploadProgress: (e) => {
+    if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
+}});
+export const httpEnhance = async (formData,uploadTrack) => await api.post("/images/enhance", formData, {
+  onUploadProgress: (e) => {
+    if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
+}});
+export const httpConvert = async (formData,uploadTrack,format="png") => await api.post(`/images/convert?toFormat=${format}`, formData, {
+  onUploadProgress: (e) => {
+    if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
+}});

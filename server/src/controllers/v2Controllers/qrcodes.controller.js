@@ -9,15 +9,14 @@ const createQrCode = catchAsync(async function (req, res) {
     return res.status(400).json({
       status: "Failed",
       message:
-        "Please provide text of the required length mini(10) and maxi (1000) characters",
+        "Please provide text of the required length mini(5) and maxi (1000) characters",
     });
   }
-  const qrCodeFormat = format === "png" ? "image/png" : "image/svg+xml";
 
-  if (qrCodeFormat === "image/png") {
-    return sendPng(res, text, qrCodeFormat);
+  if (format === "png") {
+    return await sendPng(res, text);
   } else {
-    return sendSvg(res, text, qrCodeFormat);
+    return await sendSvg(res, text);
   }
 });
 const readQrCode = catchAsync(async function (req, res) {

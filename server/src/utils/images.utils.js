@@ -8,7 +8,7 @@ sharp.cache({
   items: 100
 })
 
-async function convertImg(res, fileBuffer, imgFormat) {
+async function convertImg(res,fileBuffer,imgFormat) {
   const { format } = await sharp(fileBuffer).metadata()
   if (!format) return res.status(415).json({
     status: "Failed",

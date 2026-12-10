@@ -8,8 +8,10 @@ import { toast } from "react-toastify";
 function Dashboard() {
   const { user } = useSelector((state) => state.account);
   useEffect(() => {
-    toast.info(`Welcome back ${user.userName?.split(" ")[0]}!`, {
-      autoClose: 2500,
+    toast.info(` ${user.userName?.split(" ")[0]}, Welcome to quad!`, {
+      autoClose: 3000,
+      position: "bottom-right",
+      hideProgressBar: true,
     });
   }, []);
   return (
