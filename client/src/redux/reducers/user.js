@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialAccountState = {
+  isLoggedin: false,
   user: {
     name: "",
     photo: "",
@@ -15,8 +16,10 @@ const accountSlice = createSlice({
   reducers: {
     login(prevState, action) {
       prevState.user = action.payload;
+      prevState.isLoggedin = true;
     },
     logout(prevState, action) {
+      prevState.isLoggedin = false;
       prevState.user = initialAccountState.user;
     },
   },

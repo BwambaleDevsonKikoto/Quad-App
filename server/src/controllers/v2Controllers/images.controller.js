@@ -23,7 +23,7 @@ const httpConvertImage=catchAsync(async function (req, res) {
       "Content-Disposition":`${isRenderable}; filename="${originalname.split(".")[0]}-quad.${toFormat}"`
     })
 
-   return await  convertImg(res,buffer,toFormat.toLowerCase())
+   return await  convertImg(res,buffer,toFormat.toLowerCase().trim())
 }
 )
 

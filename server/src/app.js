@@ -5,6 +5,7 @@ const morgan = require("morgan");
 const helmet = require("helmet");
 const cors = require("cors");
 const hpp = require("hpp");
+const path = require('path');
 const cookieParser=require("cookie-parser")
 
 const rateLimit = require("express-rate-limit");
@@ -35,6 +36,10 @@ app.use(hpp({ whitelist: [""] }));
 // DEV LOGGING
  app.use(morgan("dev"));
 
+app.set('view engine', 'pug');
+app.set('views', path.join(__dirname, 'views'));
+
+app.use(express.static(path.join(__dirname, 'public')));
 // ROUTES
 app.use("/api/v1", v1Api)
 app.use("/api/v2",v2Api)

@@ -1,14 +1,23 @@
-import React from "react";
-import { ActionBtn } from "./buttons";
-function FileViewer({ imgSrc, name }) {
+import { DownloadLink } from "./buttons";
+
+function FileViewer({ imgSrc, dummyImgSrc, name, generated, format }) {
   return (
-    <div className="h-80 w-full sm:w-1/2 sm:m-5 rounded-2xl bg-lavender/10 px-5 py-3 ">
+    <div className="place-items-center place-content-center w-full sm:w-1/2  h-auto sm:m-5 rounded-2xl bg-lavender/20 px-5 pt-2 pb-5 ">
+      <h4>
+        Your generated {generated} {!imgSrc && "will appear here"}
+      </h4>
       <img
-        src={imgSrc}
-        className="h-[80%] w-full my-2 sm:mx-3 rounded-t-2xl border-2 border-accent/5"
+        src={imgSrc ? imgSrc : dummyImgSrc}
+        className={`  sm:size-80 md:size-96  my-5 sm:mx-3 rounded-2xl border-3 border-accent ${imgSrc?'bg-primary':"bg-charcoal-700"}`}
         alt={name}
       />
-      <ActionBtn text={"Download and Save"} onClick={""} input={""} />
+      {imgSrc && (
+        <DownloadLink
+          fileExtension={format}
+          fileTyp={generated}
+          link={imgSrc}
+        />
+      )}
     </div>
   );
 }

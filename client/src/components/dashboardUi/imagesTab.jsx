@@ -1,13 +1,9 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import FileViewer from "../sharedUi/FileViewer";
 import FileUploader from "../sharedUi/fileUploader";
 import { ActionBtnImgIconSm } from "../sharedUi/buttons";
+import {httpConvert,httpEnhance,httpResize} from "../../api/requests"
 function ImagesTab() {
-  // resize || enhance || convert
-  const [currentImgTab, setCurrentImgTab] = useState("resize");
-  const handleCurrentImgTab = (tab) => {
-    setCurrentImgTab(tab);
-  };
   const formats = [
     "heic",
     "heif",
@@ -15,23 +11,13 @@ function ImagesTab() {
     "jpeg",
     " jpg",
     "jpe",
-    "tile",
-    "dz",
     "png",
-    "raw",
-    "tiff",
-    "tif",
     "webp",
     "gif",
-    "jp2",
-    "jpx",
-    " j2k",
-    "j2c",
-    " jxl",
   ];
   const resizeRanges = [
     "x50p",
-    "x100",
+    "x100p",
     "x150p",
     "x200p",
     "x250",
@@ -40,11 +26,46 @@ function ImagesTab() {
     "x480p",
     "x500p",
     "x720p",
-    "x1024p",
-    "x2048p",
-    "x4096p",
-    "X5400p",
+    "x1024p"
   ];
+  // resize || enhance || convert
+  const [currentImgTab, setCurrentImgTab] = useState("resize");
+  const [imgSrc, setImgSrc] = useState("");
+  const [formatToConvert, setFormatToConvert] = useState(formats[0]);
+  const [dimensions, setDimensions] = useState({ width: 50, height: 50 });
+  const [fileFormatToSave,setFileFormatToSave]=useState("")
+  const handleResize = (e) => {
+    const range = e.target.value.split("p")[0].trim();
+    setDimensions({width:range,height:range})
+  };
+  const handleFormatToConvert = (e) => {
+    const format = (e.target.value.trim())
+    setFormatToConvert(format)
+  }
+  const handleCurrentImgTab = (tab) => {
+    setCurrentImgTab(tab);
+  };
+  const handleImageRes = (blob) => {
+    setFileFormatToSave(blob.type.split("/")[1])
+        const blobUrl = URL.createObjectURL(blob);
+    setImgSrc(blobUrl);
+  }
+  const handleHttpAction = () => {
+    if (currentImgTab === "resize") {
+      return async (...inputs)=>await httpResize(...inputs,dimensions.width,dimensions.height)
+    } else if (currentImgTab === "enhance") {
+      return httpEnhance
+    } else if (currentImgTab === "convert") {
+      return async (...inputs)=>await httpConvert(...inputs,formatToConvert)
+    }
+    }
+
+  useEffect(() => {
+    return () => {
+      URL.revokeObjectURL(imgSrc);
+    };
+  }, [imgSrc]);
+
   return (
     <>
       <div className="my-3">
@@ -52,21 +73,21 @@ function ImagesTab() {
           imgSrc="/tools/resize.svg"
           onClick={handleCurrentImgTab}
           text="Resize"
-          styles={` ${currentImgTab === "resize" ? "bg-charcoal-700" : ""}`}
+          styles={` ${currentImgTab === "resize" ? "bg-charcoal-700 text-primary" : ""}`}
           input="resize"
         />
         <ActionBtnImgIconSm
           imgSrc="/tools/convert.svg"
           onClick={handleCurrentImgTab}
           text="Convert"
-          styles={` ${currentImgTab === "convert" ? "bg-charcoal-700" : ""}`}
+          styles={` ${currentImgTab === "convert" ? "bg-charcoal-700 text-primary" : ""}`}
           input="convert"
         />
         <ActionBtnImgIconSm
           imgSrc="/tools/filters.svg"
           onClick={handleCurrentImgTab}
           text="Enhance"
-          styles={` ${currentImgTab === "enhance" ? "bg-charcoal-700" : ""}`}
+          styles={` ${currentImgTab === "enhance" ? "bg-charcoal-700 text-primary" : ""}`}
           input="enhance"
         />
       </div>
@@ -76,13 +97,14 @@ function ImagesTab() {
             <label className="text-2xl mx-2" htmlFor="imgRange">
               Format
             </label>
-            <select
+            <select value={formatToConvert} onChange={handleFormatToConvert}
               className="bg-lavender/20 cursor-pointer rounded-2xl w-20   text-accent"
               name="format"
               id="imgPhoto"
             >
               {formats.map((format) => (
                 <option
+                  key={`image-format-${format}-${Math.random()*10}`}
                   className="cursor-pointer hover:bg-accent/50 hover:text-primary"
                   value={format.toLocaleLowerCase()}
                 >
@@ -98,12 +120,15 @@ function ImagesTab() {
               Size
             </label>
             <select
+              value={dimensions.width || dimensions.height}
+              onChange={handleResize}
               className="bg-lavender/20 cursor-pointer rounded-2xl w-20   text-accent"
               name="range"
               id="imgRange"
             >
               {resizeRanges.map((range) => (
                 <option
+                  key={`range-${range}-${Math.random()+10}`}
                   className="cursor-pointer hover:bg-accent/50 hover:text-primary"
                   value={range.split("x")[1]}
                 >
@@ -115,8 +140,17 @@ function ImagesTab() {
         )}
       </div>
       <div className="w-full flex flex-col justify-start items-start md:items-center md:justify-start md:flex-row ">
-        <FileUploader inputValueText={`Upload and ${currentImgTab}`} />
-        <FileViewer />
+        <FileUploader
+          handleHttpRes={handleImageRes}
+          handleHttpReq={handleHttpAction()}
+          inputValueText={`Upload and ${currentImgTab}`}
+        />
+        <FileViewer
+        imgSrc={imgSrc}
+        dummyImgSrc="/tools/image.svg"
+        generated={"Image"}
+        format={fileFormatToSave}
+        />
       </div>
     </>
   );
