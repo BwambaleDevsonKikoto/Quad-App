@@ -55,15 +55,20 @@ export const httpScanQr = async (formData, uploadTrack) => await api.post("/qrco
     if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
 }});
 
-export const httpResize = async (formData,uploadTrack,width=50,height=50) => await api.post(`/images/resize?width=${width}&height=${height}`, formData, {
+export const httpResize = async (formData,uploadTrack,width=50,height=50) => await api.post(`/images/resize?width=${width}&height=${height}`, formData,{responseType:"blob",
+  timeout:60_000}, {
   onUploadProgress: (e) => {
     if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
 }});
-export const httpEnhance = async (formData,uploadTrack) => await api.post("/images/enhance", formData, {
+export const httpEnhance = async (formData, uploadTrack) => await api.post("/images/enhance", formData, {
+  responseType: "blob",
+  timeout: 60_000
+}, {
   onUploadProgress: (e) => {
     if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
 }});
-export const httpConvert = async (formData,uploadTrack,format="png") => await api.post(`/images/convert?toFormat=${format}`, formData, {
+export const httpConvert = async (formData,uploadTrack,format="png") => await api.post(`/images/convert?toFormat=${format}`, formData,{responseType:"blob",
+  timeout:60_000}, {
   onUploadProgress: (e) => {
     if(e.total)uploadTrack?.(Math.round((e.loaded*100)/e.total))
 }});

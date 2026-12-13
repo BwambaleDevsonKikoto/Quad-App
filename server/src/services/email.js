@@ -43,6 +43,7 @@ class Email {
         userName: this.firstName,
         url: this.url,
         subject,
+        appName:process.env.APP_NAME
       },
     );
 
@@ -60,7 +61,7 @@ class Email {
   async sendWelcome() {
     await this._send(
       "welcome",
-      "Welcome to quad, your next generation image manipulation",
+      "Welcome to quad, your next generation image manipulation tool.",
     );
   }
 

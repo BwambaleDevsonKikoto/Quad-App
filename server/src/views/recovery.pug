@@ -2,7 +2,7 @@ extends base
 
 block preheader
   | Reset your #{appName || 'YourApp'} password. This link expires in #{expiresIn || '1 hour'}.
-
+-const resetUrl=url
 block content
   h2(style=s.h2) Reset your password
   p(style=s.p) Hi #{name},

@@ -11,19 +11,9 @@ function ImagesTab() {
     "jpeg",
     " jpg",
     "jpe",
-    "tile",
-    "dz",
     "png",
-    "raw",
-    "tiff",
-    "tif",
     "webp",
     "gif",
-    "jp2",
-    "jpx",
-    " j2k",
-    "j2c",
-    " jxl",
   ];
   const resizeRanges = [
     "x50p",
@@ -36,16 +26,14 @@ function ImagesTab() {
     "x480p",
     "x500p",
     "x720p",
-    "x1024p",
-    "x2048p",
-    "x4096p",
-    "X5400p",
+    "x1024p"
   ];
   // resize || enhance || convert
   const [currentImgTab, setCurrentImgTab] = useState("resize");
   const [imgSrc, setImgSrc] = useState("");
   const [formatToConvert, setFormatToConvert] = useState(formats[0]);
   const [dimensions, setDimensions] = useState({ width: 50, height: 50 });
+  const [fileFormatToSave,setFileFormatToSave]=useState("")
   const handleResize = (e) => {
     const range = e.target.value.split("p")[0].trim();
     setDimensions({width:range,height:range})
@@ -58,7 +46,8 @@ function ImagesTab() {
     setCurrentImgTab(tab);
   };
   const handleImageRes = (blob) => {
-    const blobUrl = URL.createObjectURL(blob);
+    setFileFormatToSave(blob.type.split("/")[1])
+        const blobUrl = URL.createObjectURL(blob);
     setImgSrc(blobUrl);
   }
   const handleHttpAction = () => {
@@ -108,7 +97,7 @@ function ImagesTab() {
             <label className="text-2xl mx-2" htmlFor="imgRange">
               Format
             </label>
-            <select onChange={handleFormatToConvert}
+            <select value={formatToConvert} onChange={handleFormatToConvert}
               className="bg-lavender/20 cursor-pointer rounded-2xl w-20   text-accent"
               name="format"
               id="imgPhoto"
@@ -131,6 +120,7 @@ function ImagesTab() {
               Size
             </label>
             <select
+              value={dimensions.width || dimensions.height}
               onChange={handleResize}
               className="bg-lavender/20 cursor-pointer rounded-2xl w-20   text-accent"
               name="range"
@@ -159,7 +149,7 @@ function ImagesTab() {
         imgSrc={imgSrc}
         dummyImgSrc="/tools/image.svg"
         generated={"Image"}
-        format={formatToConvert}
+        format={fileFormatToSave}
         />
       </div>
     </>

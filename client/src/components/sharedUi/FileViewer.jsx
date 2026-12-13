@@ -8,7 +8,7 @@ function FileViewer({ imgSrc, dummyImgSrc, name, generated, format }) {
       </h4>
       <img
         src={imgSrc ? imgSrc : dummyImgSrc}
-        className={`  size-80 my-5 sm:mx-3 rounded-2xl border-3 border-accent ${imgSrc?'bg-primary':"bg-charcoal-700"}`}
+        className={`  sm:size-80 md:size-96  my-5 sm:mx-3 rounded-2xl border-3 border-accent ${imgSrc?'bg-primary':"bg-charcoal-700"}`}
         alt={name}
       />
       {imgSrc && (

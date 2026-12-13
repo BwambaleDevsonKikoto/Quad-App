@@ -1,8 +1,8 @@
 extends base
-
+-const name=userName
 block preheader
   | Welcome to #{appName || 'YourApp'}, #{name}! Your account is ready.
-
+-const loginUrl=url
 block content
   h2(style=s.h2) Welcome, #{name}! 🎉
   p(style=s.p)

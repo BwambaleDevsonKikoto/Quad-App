@@ -46,7 +46,7 @@ const signUp = catchAsync(async function (req, res, next) {
     email,
   });
   const url = `${req.protocol}://${req.get("host")}/me`;
-  // await new Email(newUser, url).sendWelcome();
+  await new Email(newUser, url).sendWelcome();
   return sendToken(res, newUser, 200);
 });
 
@@ -126,7 +126,7 @@ const forgotPassword = catchAsync(async function (req, res, next) {
   try {
     // Emailing user with reset token
     const resetUrl = `${req.protocol}://${req.get("host")}/api/v2/users/resetPassword/${resetToken}`;
-    // await new Email(user, resetUrl).sendRecovery();
+    await new Email(user, resetUrl).sendRecovery();
     return res.status(200).json({
       resetToken,
       status: "Success",
