@@ -1,6 +1,10 @@
 import React from "react";
 import { LinkBtnIcon } from "../sharedUi/buttons";
+import { logout } from "../../redux/reducers/user";
+import { useDispatch } from "react-redux";
+
 function Sidebar() {
+  const dispatch = useDispatch();
   const subPages = [
     {
       text: " Menu",
@@ -38,6 +42,19 @@ function Sidebar() {
           imgSrc={page.imgSrc}
         />
       ))}
+
+      <button
+        onClick={() => dispatch(logout())}
+        type="button"
+        className="cursor-pointer -ms-5 mb-2 flex justify-start items-center text-xl rounded-md px-2 py-1 w-40  hover:bg-lavender/30"
+      >
+        <img
+          src="/logout.svg"
+          alt="logout icon"
+          className=" size-8 shrink-0  bg-lavender/30 p-1 rounded-lg ms-1 me-2"
+        />
+        <span className=" text-red-600">Logout</span>
+      </button>
     </aside>
   );
 }
