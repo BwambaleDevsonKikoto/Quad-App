@@ -9,12 +9,15 @@ import ForgotPassword from "./components/pages/forgotPassword";
 import PageLoader from "./components/sharedUi/loader";
 
 const Dashboard = lazy(() => import("./components/pages/dashboard"));
+const UsersPage = lazy(() => import("./components/admin/usersPage"));
+
 import EmailSent from "./components/pages/emailSent";
 import Explore from "./components/dashboardUi/explore";
 import Profile from "./components/dashboardUi/profile";
 import Settings from "./components/dashboardUi/settings";
 import Menu from "./components/dashboardUi/menu";
 import ProtectedRoute from "./components/auth/protectedRoute";
+import AdminProtectedRoute from "./components/auth/adminProtectedRoute";
 function App() {
   return (
     <Routes>
@@ -37,6 +40,14 @@ function App() {
         <Route path="explore" element={<Explore />} />
         <Route path="profile" element={<Profile />} />
         <Route path="settings" element={<Settings />} />
+        <Route
+          path="users"
+          element={
+            <AdminProtectedRoute>
+              <UsersPage />
+            </AdminProtectedRoute>
+          }
+        />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>

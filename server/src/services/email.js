@@ -7,9 +7,10 @@ class Email {
   constructor(user, url) {
     this.user = user;
     this.url = url;
-    this.to = process.user.email;
+    this.to = user.email;
     this.from = process.env.EMAIL_FROM;
     this.firstName = user.name.split(" ")[0];
+    this.name = user.name;
   }
 
   _createNewTransport() {
@@ -24,6 +25,7 @@ class Email {
         },
       });
     }
+
     // Send dev
     const transOpts = {
       host: process.env.EMAIL_DEV_HOST,
@@ -40,10 +42,12 @@ class Email {
     const html = pug.renderFile(
       path.join(__dirname, "..", "views", `${templateName}.pug`),
       {
+        name: this.name,
         userName: this.firstName,
         url: this.url,
         subject,
-        appName:process.env.APP_NAME
+        appName: process.env.APP_NAME,
+        brand: process.env.APP_NAME,
       },
     );
 
@@ -51,7 +55,7 @@ class Email {
       from: this.from,
       to: this.to,
       subject,
-      text: htmlToText.fromString(html),
+      text: htmlToText.htmlToText(html),
       html,
     };
 

@@ -1,8 +1,8 @@
+const crypto = require("crypto");
 const UserModel = require("../models/users.model");
 const catchAsync = require("../utils/catchAsync");
 const AppError = require("../utils/appError");
 const { createToken, verifyToken } = require("../utils/jwt.util");
-const crypto = require("crypto");
 const Email = require("../services/email");
 const sendToken = function (res, user, statusCode = 200) {
   const cookieOpts = {
@@ -27,6 +27,7 @@ const sendToken = function (res, user, statusCode = 200) {
         userName: user.name,
         email: user.email,
         photo: user.photo,
+        role: user.role,
       },
     },
     token,
@@ -55,7 +56,9 @@ const login = catchAsync(async function (req, res, next) {
   if (!email || !password)
     return next(new AppError(400, "Please provide the required credentials"));
 
-  const user = await UserModel.findOne({ email }).select("+password");
+  const user = await UserModel.findOne({ email, active: true }).select(
+    "+password",
+  );
 
   if (!user || !(await user.correctPassword(user.password, password)))
     return next(
@@ -80,7 +83,7 @@ const protectRoute = catchAsync(async function (req, res, next) {
 
   const decoded = await verifyToken(token);
 
-  const user = await UserModel.findById(decoded.id);
+  const user = await UserModel.findOne({ _id: decoded.id, active: true });
   if (!user)
     return next(
       new AppError(401, "The user to whom this token belongs does not exist."),
@@ -227,7 +230,6 @@ const updateMe = catchAsync(async function (req, res, next) {
     {
       email,
       name,
-      photo: photo ? photo : undefined,
     },
     {
       new: true,

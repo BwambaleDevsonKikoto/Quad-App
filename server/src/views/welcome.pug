@@ -1,25 +1,24 @@
 extends base
--const name=userName
+
 block preheader
-  | Welcome to #{appName || 'YourApp'}, #{name}! Your account is ready.
--const loginUrl=url
+  | Welcome to #{appName || 'Quad'}, #{userName}! Your account is ready.
 block content
-  h2(style=s.h2) Welcome, #{name}! 🎉
+  h2(style=s.h2) Welcome, #{userName}! 🎉
   p(style=s.p)
     | We’re really glad you’re here. Your account has been created and you’re all set to get started.
   p(style=s.p)
     | Click the button below to log in and explore.
 
   div(style=s.btnWrap)
-    +button(loginUrl, 'Get Started')
+    +button(url, 'Get Started')
 
   p(style=s.notice)
-    | Tip: Complete your profile to get the most out of #{appName || 'YourApp'}.
+    | Tip: Complete your profile to get the most out of #{appName || 'Quad'}.
 
   p(style=s.small) Button not working? Copy and paste this link into your browser:
   p(style=s.small)
-    a(href=loginUrl style=s.link)= loginUrl
+    a(href=url style=s.link)= url
 
   p(style=s.p) Cheers,
     br
-    | The #{appName || 'YourApp'} Team
+    | The #{appName || 'Quad'} Team
