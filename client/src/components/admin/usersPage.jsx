@@ -14,9 +14,12 @@ import {
   BiClipboard,
   BiXCircle,
   BiUserPlus,
+  BiChevronLeft,
+  BiChevronRight,
 } from "react-icons/bi";
 import { handleCopy } from "../../utils/clipboard";
-function User({ name, email, role, id, photo, handleAction }) {
+import { paginate } from "../../utils/pagination";
+function User({ name, email, role, id, photo, handleAction, handleToAdmin }) {
   const [editorIsVisible, setEditorIsVisble] = useState(false);
   const handleEditorVisibilty = () => {
     setEditorIsVisble(false);
@@ -42,7 +45,7 @@ function User({ name, email, role, id, photo, handleAction }) {
       <div className="relative">
         <h4>{email}</h4>
         <BiClipboard
-          onClick={handleCopy(email)}
+          onClick={() => handleCopy(email)}
           size={25}
           className="absolute  top-1 -left-10 text-accent cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80"
           role="button"
@@ -55,6 +58,7 @@ function User({ name, email, role, id, photo, handleAction }) {
             role={role}
             handleEditorVisibilty={handleEditorVisibilty}
             userId={id}
+            handleToAdmin={handleToAdmin}
           />
         )}
         <BiEdit
@@ -73,9 +77,31 @@ function User({ name, email, role, id, photo, handleAction }) {
     </div>
   );
 }
-function Edition({ userId, handleEditorVisibilty, role: userRole }) {
+function informToast(message) {
+  toast.info(message, {
+    hideProgressBar: true,
+    position: "top-center",
+    theme: "dark",
+    className: "text-red-600",
+  });
+}
+function Edition({
+  userId,
+  handleEditorVisibilty,
+  role: userRole,
+  handleToAdmin,
+}) {
   const [edition, setEdition] = useState(userRole);
-  const handleEdition = () => {};
+  const handleEdition = async () => {
+    try {
+      await httpUpdateUserRoleById({ userId });
+      toast.success("New app admin was created.");
+      handleToAdmin(userId);
+    } catch (error) {
+      toast.error("User Update to admin failed.");
+      informToast(error.message || error?.response?.message);
+    }
+  };
   return (
     <div className="absolute h-26 w-40 left-0 top-0 z-10 overflow-hidden bg-primary shadow-2xl rounded-xl">
       <div className="flex justify-between items-center py-1 ps-1 ">
@@ -87,9 +113,9 @@ function Edition({ userId, handleEditorVisibilty, role: userRole }) {
         />
       </div>
       <div
-        role="button"
-        disabled={userRole === edition ? true : false}
+        type="button"
         onClick={() => {
+          handleEdition();
           setEdition("admin");
         }}
         className={`w-full cursor-pointer px-3 py-1 hover:bg-lavender/20 hover:text-charcoal-600 ${
@@ -99,9 +125,9 @@ function Edition({ userId, handleEditorVisibilty, role: userRole }) {
         Admin
       </div>
       <div
-        role="button"
-        disabled={userRole === edition ? true : false}
+        type="button"
         onClick={() => {
+          handleEdition();
           setEdition("user");
         }}
         className={`w-full cursor-pointer px-3 py-1 hover:bg-lavender/20 hover:text-charcoal-600 ${
@@ -110,6 +136,36 @@ function Edition({ userId, handleEditorVisibilty, role: userRole }) {
       >
         User
       </div>
+    </div>
+  );
+}
+
+function Sorter({ handleSorterVisibilty }) {
+  const sortForms = ["None", "A-Z", "Z-A", "New-old", "Old-New"];
+  const [sortForm, setSortForm] = useState(sortForms[0]);
+  return (
+    <div className="absolute  w-40 right-0 top-0 z-20 overflow-y-auto bg-primary shadow-2xl rounded-xl">
+      <div className="flex justify-between items-center py-1 ps-1 ">
+        <h4 className="text-xl font-semibold px-2">Sort users</h4>
+        <BiXCircle
+          onClick={() => handleSorterVisibilty()}
+          size={20}
+          className="text-accent m-1 cursor-pointer"
+        />
+      </div>
+      {sortForms.map((form) => (
+        <button
+          type="button"
+          onClick={() => setSortForm(form)}
+          className={`w-full cursor-pointer px-3 py-1  ${
+            sortForm === form
+              ? "bg-accent text-primary "
+              : "hover:bg-lavender/20 hover:text-charcoal-600"
+          } `}
+        >
+          {form}
+        </button>
+      ))}
     </div>
   );
 }
@@ -126,6 +182,34 @@ function UsersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [users, setUsers] = useState([]);
+  const [isSortActive, setIsSortActive] = useState(false);
+  // PAGINATION
+  const [currentPage, setCurrentage] = useState(1);
+  const usersPerPage = 10;
+  const isRem = users.length % usersPerPage;
+  const totalPages =
+    isRem === 0
+      ? Math.round(users.length / usersPerPage)
+      : Math.round(users.length / usersPerPage) + 1;
+
+  // Derived rendered users state
+  const renderedUsers = paginate(currentPage, usersPerPage, users);
+
+  const renderNextPage = () => {
+    if (currentPage >= totalPages) {
+      setCurrentage(totalPages);
+    } else {
+      setCurrentage((page) => page + 1);
+    }
+  };
+
+  const renderPreviousPage = () => {
+    if (currentPage <= 1) {
+      setCurrentage(1);
+    } else {
+      setCurrentage((page) => page - 1);
+    }
+  };
 
   const getUsers = async () => {
     try {
@@ -142,14 +226,50 @@ function UsersPage() {
   };
 
   const deleteUser = async (userId) => {
+    const originalUsers = users;
     const remaingUsers = users.filter((user) => user._id !== userId);
     setUsers([...remaingUsers]);
+    try {
+      await httpDeleteUserById({ userId });
+      toast.success("User deleted successfully!");
+    } catch (error) {
+      setUsers([...originalUsers]);
+      toast.error("User deletion failed");
+      informToast(error.message || error?.response?.message);
+    }
   };
 
   const handleAction = (userId, action) => {
     if (action === "delete") return deleteUser(userId);
   };
 
+  const Pagination = () => (
+    <div className="flex justify-center items-center">
+      <span className="p-2 px-4 py-1">
+        Page {currentPage} of {totalPages}
+      </span>
+      <BiChevronLeft
+        onClick={renderPreviousPage}
+        size={35}
+        className="text-accent ms-3 cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80 active:scale-95"
+        role="button"
+        title="Sort"
+      />
+      <BiChevronRight
+        onClick={renderNextPage}
+        size={35}
+        className="text-accent ms-3 cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80 active:scale-95"
+        role="button"
+        title="Sort"
+      />
+    </div>
+  );
+  const handleToAdmin = (userId) => {
+    const user = users.find((user) => user._id === userId);
+    const filteredUsers = users.filter((user) => user._id !== userId);
+    user.role = "admin";
+    setUsers([...filteredUsers, user]);
+  };
   useEffect(() => {
     getUsers();
   }, []);
@@ -175,14 +295,19 @@ function UsersPage() {
         <>
           <div className="flex justify-between items-center">
             <h1 className="text-2xl ">Users</h1>
-            <div className="flex justify-end items-center">
+            <Pagination />
+            <div className="relative flex justify-end items-center">
               <BiUserPlus
                 size={35}
                 className="text-accent ms-3 cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80 active:scale-95"
                 role="button"
                 title="Sort"
               />
+              {isSortActive && (
+                <Sorter handleSorterVisibilty={() => setIsSortActive(false)} />
+              )}
               <BiSortAlt2
+                onClick={() => setIsSortActive(true)}
                 size={35}
                 className="text-accent ms-3 cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80 active:scale-95"
                 role="button"
@@ -197,7 +322,7 @@ function UsersPage() {
               />
             </div>
           </div>
-          <div className="grid grid-cols-6 px-4 py-3">
+          <div className="overflow-x-auto scrollbar-thumb-accent grid grid-cols-6 px-4 py-3">
             <h2 className="text-xl font-semibold  ">Photo</h2>
             <h2 className="text-xl font-semibold  ">Name</h2>
             <h2 className="text-xl font-semibold  ">Role</h2>
@@ -205,7 +330,7 @@ function UsersPage() {
             <h2 className="text-xl text-end font-semibold  ">Actions</h2>
           </div>
           <div className="bg-primary p-2 w-full rounded-2xl  overflow-auto scrollbar-thin">
-            {users.map((user) => (
+            {renderedUsers.map((user) => (
               <User
                 email={user.email}
                 id={user._id}
@@ -214,8 +339,12 @@ function UsersPage() {
                 role={user.role}
                 key={user._id}
                 handleAction={handleAction}
+                handleToAdmin={handleToAdmin}
               />
             ))}
+          </div>
+          <div className=" flex justify-end items-center">
+            <Pagination />
           </div>
         </>
       )}

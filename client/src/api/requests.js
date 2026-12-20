@@ -55,7 +55,7 @@ export const resetPassword = async ({
 export const httpGetAllUsers = async () => await api.get("/users");
 export const httpDeleteUserById = async ({ userId }) =>
   await api.delete(`/users/${userId}`);
-export const httpUpdateUserRoleById = async ({ userId, role }) =>
+export const httpUpdateUserRoleById = async ({ userId, role = "admin" }) =>
   await api.patch(`/users/${userId}`, { role });
 export const httpCreateUser = async ({
   email,
