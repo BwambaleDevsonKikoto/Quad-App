@@ -20,6 +20,7 @@ import {
 import { handleCopy } from "../../utils/clipboard";
 import { paginate } from "../../utils/pagination";
 import { sortData } from "../../utils/sorter";
+import { Input, InputSubmit } from "../sharedUi/inputs";
 function User({ name, email, role, id, photo, handleAction, handleToAdmin }) {
   const [editorIsVisible, setEditorIsVisble] = useState(false);
   const handleEditorVisibilty = () => {
@@ -175,6 +176,60 @@ function Sorter({ handleSorterVisibilty, users, handleSorted }) {
   );
 }
 
+function UserCreator({ handleVisibilty, users, handleSorted }) {
+  const [errorMessage, seterrorMessage] = useState("");
+  const handleUserCreation = async (e) => {
+    e.preventDefault();
+    try {
+      const name = e.target[0].value;
+      const email = e.target[1].value;
+      const password = e.target[2].value;
+      const passwordConfirm = e.target[3].value;
+      await httpCreateUser({
+        userName: name,
+        email,
+        password,
+        passwordConfirm,
+      });
+      toast.success("New user was created.");
+      seterrorMessage("");
+    } catch (error) {
+      toast.error("User creation failed.");
+      seterrorMessage(error.response.data.message);
+      informToast(error?.message);
+    }
+  };
+  return (
+    <>
+      <div className="fixed z-20 top-0 right-0 bottom-0 left-0 bg-charcoal-600/10 blur-2xl"></div>
+
+      <div className="absolute  w-80 md:w-96 px-4 py-2 right-0 top-0 z-30  bg-primary shadow-2xl rounded-xl">
+        <div className="flex justify-between items-center py-1 ps-1 ">
+          <h4 className="text-xl font-semibold px-2">Create user</h4>
+          <BiXCircle
+            onClick={() => handleVisibilty()}
+            size={20}
+            className="text-accent m-1 cursor-pointer"
+          />
+        </div>
+        <div className="flex-1">
+          <form onSubmit={handleUserCreation} className="w-full h-full">
+            <Input labelText={"User name"} type={"text"} name={"userName"} />
+            <Input labelText="User email" name={"email"} type={"email"} />
+            <Input labelText={"Password"} name={"password"} type={"password"} />
+            <Input
+              labelText={"passwordConfirm"}
+              type={"password"}
+              name={"passwordConfirm"}
+            />
+            <InputSubmit errorMessage={errorMessage} value={"Create user"} />
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}
+
 function StateContainer({ imgSrc, state }) {
   return (
     <div className="w-full  h-full flex flex-col justify-center items-center">
@@ -188,6 +243,7 @@ function UsersPage() {
   const [error, setError] = useState(null);
   const [users, setUsers] = useState([]);
   const [isSortActive, setIsSortActive] = useState(false);
+  const [isUserCreatorActive, setIsUserCreatorActive] = useState(false);
   // PAGINATION
   const [currentPage, setCurrentage] = useState(1);
   const usersPerPage = 10;
@@ -305,7 +361,13 @@ function UsersPage() {
             <h1 className="text-2xl ">Users</h1>
             <Pagination />
             <div className="relative flex justify-end items-center">
+              {isUserCreatorActive && (
+                <UserCreator
+                  handleVisibilty={() => setIsUserCreatorActive(false)}
+                />
+              )}
               <BiUserPlus
+                onClick={() => setIsUserCreatorActive(true)}
                 size={35}
                 className="text-accent ms-3 cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80 active:scale-95"
                 role="button"

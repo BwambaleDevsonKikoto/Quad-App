@@ -31,9 +31,6 @@ export const httpUpdatePassword = async ({
   });
 export const httpDeleteMyAccount = async () =>
   await api.delete("/users/deleteMe");
-export const updateMe = async ({ email, name }) =>
-  await api.post("/users/updateMe", { email, name });
-export const httpGetMyAccount = async () => await api.get("/users/my-account");
 
 export const changeProfilePhoto = async ({ formData }) =>
   await api.post("/users/change-profile-photo", { formData });
@@ -62,7 +59,7 @@ export const httpCreateUser = async ({
   password,
   passwordConfirm,
   userName,
-  role,
+  role = "user",
 }) =>
   await api.post("/users", {
     email,

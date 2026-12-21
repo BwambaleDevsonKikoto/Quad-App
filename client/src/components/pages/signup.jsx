@@ -32,7 +32,7 @@ function Signup() {
       toast.success(`Signed up successfull. Logging in automatically`, {
         autoClose: 1900,
       });
-
+      setErrorMessage("");
       setTimeout(() => handleLogin(navigate, dispatch, data.user), 2000);
     } catch (error) {
       toast.error("Signup failed!");

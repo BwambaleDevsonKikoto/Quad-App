@@ -26,7 +26,7 @@ function Login() {
       toast.success(`Logged in successfull. Going to dashboard`, {
         autoClose: 1900,
       });
-
+      setErrorMessage("");
       setTimeout(() => handleLogin(navigate, dispatch, data.user), 2000);
     } catch (error) {
       toast.error("Logging in failed!");
@@ -45,7 +45,7 @@ function Login() {
           name="password"
           labelText={"Enter your password"}
         />
-        <InputSubmit errorMessage={errorMessage} />
+        <InputSubmit value={"Login"} errorMessage={errorMessage} />
       </Form>
       <div className="grid grid-cols-1 sm:grid-cols-4 my-2 ">
         <div className="border-2 border-lavender px-4 py-2 rounded-2xl sm:col-start-2 sm:col-span-2 ">
