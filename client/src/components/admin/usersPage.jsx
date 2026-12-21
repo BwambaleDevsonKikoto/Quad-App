@@ -19,6 +19,7 @@ import {
 } from "react-icons/bi";
 import { handleCopy } from "../../utils/clipboard";
 import { paginate } from "../../utils/pagination";
+import { sortData } from "../../utils/sorter";
 function User({ name, email, role, id, photo, handleAction, handleToAdmin }) {
   const [editorIsVisible, setEditorIsVisble] = useState(false);
   const handleEditorVisibilty = () => {
@@ -140,8 +141,8 @@ function Edition({
   );
 }
 
-function Sorter({ handleSorterVisibilty }) {
-  const sortForms = ["None", "A-Z", "Z-A", "New-old", "Old-New"];
+function Sorter({ handleSorterVisibilty, users, handleSorted }) {
+  const sortForms = ["None", "A-Z", "Z-A", "New-Old", "Old-New"];
   const [sortForm, setSortForm] = useState(sortForms[0]);
   return (
     <div className="absolute  w-40 right-0 top-0 z-20 overflow-y-auto bg-primary shadow-2xl rounded-xl">
@@ -155,8 +156,12 @@ function Sorter({ handleSorterVisibilty }) {
       </div>
       {sortForms.map((form) => (
         <button
+          key={form}
           type="button"
-          onClick={() => setSortForm(form)}
+          onClick={() => {
+            setSortForm(form);
+            sortData({ form, data: users, handleSorted });
+          }}
           className={`w-full cursor-pointer px-3 py-1  ${
             sortForm === form
               ? "bg-accent text-primary "
@@ -270,6 +275,9 @@ function UsersPage() {
     user.role = "admin";
     setUsers([...filteredUsers, user]);
   };
+  const handleSorted = (users) => {
+    setUsers(users);
+  };
   useEffect(() => {
     getUsers();
   }, []);
@@ -301,10 +309,14 @@ function UsersPage() {
                 size={35}
                 className="text-accent ms-3 cursor-pointer p-1 rounded-xl bg-lavender/40 hover:bg-lavender/80 active:scale-95"
                 role="button"
-                title="Sort"
+                title="Create user"
               />
               {isSortActive && (
-                <Sorter handleSorterVisibilty={() => setIsSortActive(false)} />
+                <Sorter
+                  handleSorted={handleSorted}
+                  users={users}
+                  handleSorterVisibilty={() => setIsSortActive(false)}
+                />
               )}
               <BiSortAlt2
                 onClick={() => setIsSortActive(true)}
