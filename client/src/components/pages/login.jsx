@@ -1,32 +1,39 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import React, { useState } from "react";
-
+import { useState } from "react";
 import PageWrapper from "../sharedUi/pageWrapper";
 import { Input, InputSubmit } from "../sharedUi/inputs";
 import Form from "../sharedUi/form";
 import { handleLogin } from "../../utils/navigation";
 import { httpLogin } from "../../api/requests";
+import { loginSchema, validateForm } from "../../utils/schema";
+
 function Login() {
   const dispatch = useDispatch();
-  const [errorMessage, setErrorMessage] = useState("");
-  const handleErrors = (error) => setErrorMessage(error);
+  const [errorMessage, setErrorMessage] = useState([]);
+  const handleErrors = (error) => setErrorMessage([error]);
   const navigate = useNavigate();
   const handleSubmit = async (e) => {
-    try {
-      e.preventDefault();
-      const email = e.target[1].value;
-      const password = e.target[2].value;
-      const { data } = await httpLogin({
-        email,
-        password,
-      });
+    e.preventDefault();
+    const email = e.target[1].value;
+    const password = e.target[2].value;
+    const userData = {
+      email,
+      password,
+    };
+    const { errors, value, isValid } = validateForm(loginSchema, userData);
+    if (!isValid) {
+      setErrorMessage(errors);
+      return;
+    }
 
+    try {
+      const { data } = await httpLogin(value);
       toast.success(`Logged in successfull. Going to dashboard`, {
         autoClose: 1900,
       });
-      setErrorMessage("");
+      setErrorMessage([]);
       setTimeout(() => handleLogin(navigate, dispatch, data.user), 2000);
     } catch (error) {
       toast.error("Logging in failed!");

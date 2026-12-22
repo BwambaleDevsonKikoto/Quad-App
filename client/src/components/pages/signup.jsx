@@ -9,42 +9,33 @@ import { Link } from "react-router-dom";
 import { httpSignup } from "../../api/requests";
 import { useDispatch } from "react-redux";
 import { handleLogin } from "../../utils/navigation";
-
+import { userRegSchema, validateForm } from "../../utils/schema";
+import signup from "../../utils/signup";
 function Signup() {
   const dispatch = useDispatch();
-  const [errorMessage, setErrorMessage] = useState("");
-  const handleErrors = (error) => setErrorMessage(error);
+  const [errorMessage, setErrorMessage] = useState([]);
+  const handleErrors = (error) => setErrorMessage([error]);
   const navigate = useNavigate();
-  const handleSubmit = async (e) => {
-    try {
-      e.preventDefault();
-      const userName = e.target[1].value;
-      const email = e.target[2].value;
-      const password = e.target[3].value;
-      const passwordConfirm = e.target[4].value;
-      const { data } = await httpSignup({
-        userName,
-        email,
-        password,
-        passwordConfirm,
-      });
 
-      toast.success(`Signed up successfull. Logging in automatically`, {
-        autoClose: 1900,
-      });
-      setErrorMessage("");
-      setTimeout(() => handleLogin(navigate, dispatch, data.user), 2000);
-    } catch (error) {
-      toast.error("Signup failed!");
-      handleErrors(error.response.data?.message);
-    }
-  };
   return (
     <PageWrapper
       title="Signup for Quad"
       description="Get started by simply signing up in a few simple steps."
     >
-      <Form handleSubmit={handleSubmit} legendText={"Signup"}>
+      <Form
+        handleSubmit={(e) =>
+          signup({
+            e,
+            httpReq: httpSignup,
+            handleErrors,
+            requiresLogin: true,
+            handleLogin,
+            dispatch,
+            navigate,
+          })
+        }
+        legendText={"Signup"}
+      >
         <Input type="name" name="name" labelText={"Enter your name"} />
         <Input type="email" name="email" labelText={"Enter your email"} />
         <Input

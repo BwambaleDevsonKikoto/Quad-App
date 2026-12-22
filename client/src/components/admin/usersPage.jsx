@@ -21,6 +21,7 @@ import { handleCopy } from "../../utils/clipboard";
 import { paginate } from "../../utils/pagination";
 import { sortData } from "../../utils/sorter";
 import { Input, InputSubmit } from "../sharedUi/inputs";
+import signup from "../../utils/signup";
 function User({ name, email, role, id, photo, handleAction, handleToAdmin }) {
   const [editorIsVisible, setEditorIsVisble] = useState(false);
   const handleEditorVisibilty = () => {
@@ -177,25 +178,18 @@ function Sorter({ handleSorterVisibilty, users, handleSorted }) {
 }
 
 function UserCreator({ handleVisibilty, users, handleSorted }) {
-  const [errorMessage, seterrorMessage] = useState("");
+  const [errorMessage, seterrorMessage] = useState([]);
+
   const handleUserCreation = async (e) => {
-    e.preventDefault();
     try {
-      const name = e.target[0].value;
-      const email = e.target[1].value;
-      const password = e.target[2].value;
-      const passwordConfirm = e.target[3].value;
-      await httpCreateUser({
-        userName: name,
-        email,
-        password,
-        passwordConfirm,
+      await signup({
+        e,
+        httpReq: httpCreateUser,
+        handleErrors: (errors) => seterrorMessage([errors]),
+        toastErrMsg: "User creation failed.",
+        toastSuccessMsg: "New user was created",
       });
-      toast.success("New user was created.");
-      seterrorMessage("");
     } catch (error) {
-      toast.error("User creation failed.");
-      seterrorMessage(error.response.data.message);
       informToast(error?.message);
     }
   };
@@ -218,7 +212,7 @@ function UserCreator({ handleVisibilty, users, handleSorted }) {
             <Input labelText="User email" name={"email"} type={"email"} />
             <Input labelText={"Password"} name={"password"} type={"password"} />
             <Input
-              labelText={"passwordConfirm"}
+              labelText={"Confirm password"}
               type={"password"}
               name={"passwordConfirm"}
             />
