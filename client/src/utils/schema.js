@@ -1,4 +1,27 @@
 import Joi from "joi";
+const passwords = {
+  password: Joi.string()
+    .min(8)
+    .max(64)
+    .pattern(/[a-z]/, "lowercase letter")
+    .pattern(/[A-Z]/, "uppercase letter")
+    .pattern(/[0-9]/, "number")
+    .pattern(/[!@#$%^&*(),.?":{}|<>]/, "special character")
+    .required()
+    .messages({
+      "string.min": "Password must be at least 8 characters long.",
+      "string.max": "Password cannot exceed 64 characters.",
+      "string.pattern.name": "Password must contain at least one {#name}.",
+      "string.empty": "Password is required.",
+    }),
+  passwordConfirm: Joi.string().valid(Joi.ref("password")).required().messages({
+    "any.only": "Passwords do not match.",
+    "string.empty": "Please confirm your password.",
+  }),
+};
+export const passSchema = Joi.object({
+  ...passwords,
+});
 
 export const userRegSchema = Joi.object({
   userName: Joi.string()
@@ -19,24 +42,7 @@ export const userRegSchema = Joi.object({
       "string.email": "Please enter a valid email address.",
       "string.empty": "Email is required.",
     }),
-  password: Joi.string()
-    .min(8)
-    .max(64)
-    .pattern(/[a-z]/, "lowercase letter")
-    .pattern(/[A-Z]/, "uppercase letter")
-    .pattern(/[0-9]/, "number")
-    .pattern(/[!@#$%^&*(),.?":{}|<>]/, "special character")
-    .required()
-    .messages({
-      "string.min": "Password must be at least 8 characters long.",
-      "string.max": "Password cannot exceed 64 characters.",
-      "string.pattern.name": "Password must contain at least one {#name}.",
-      "string.empty": "Password is required.",
-    }),
-  passwordConfirm: Joi.string().valid(Joi.ref("password")).required().messages({
-    "any.only": "Passwords do not match.",
-    "string.empty": "Please confirm your password.",
-  }),
+  ...passwords,
 });
 
 export const loginSchema = Joi.object({

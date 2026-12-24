@@ -47,7 +47,18 @@ const signUp = catchAsync(async function (req, res, next) {
     email,
   });
   const url = `${req.protocol}://${req.get("host")}/me`;
-  await new Email(newUser, url).sendWelcome();
+  try {
+    await new Email(newUser, url).sendWelcome();
+  } catch (err) {
+    console.log(err);
+    return next(
+      new AppError(
+        500,
+        "There was an error sending the welcome email,please login manually.",
+      ),
+    );
+  }
+
   return sendToken(res, newUser, 200);
 });
 
@@ -124,11 +135,10 @@ const forgotPassword = catchAsync(async function (req, res, next) {
   // Generating random reset token
   const resetToken = await user.createPasswordResetToken();
   // Saving previous changes
-  await user.save({ validationBeforeSave: false });
-
+  await user.save({ validateBeforeSave: false });
   try {
     // Emailing user with reset token
-    const resetUrl = `${req.protocol}://${req.get("host")}/api/v2/users/resetPassword/${resetToken}`;
+    const resetUrl = `${process.env.CORS_ORIGIN}/reset-password/${resetToken}`;
     await new Email(user, resetUrl).sendRecovery();
     return res.status(200).json({
       resetToken,
@@ -140,7 +150,7 @@ const forgotPassword = catchAsync(async function (req, res, next) {
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;
     // Saving previous changes
-    await user.save({ validationBeforeSave: false });
+    await user.save({ validateBeforeSave: false });
     return next(
       new AppError(
         500,

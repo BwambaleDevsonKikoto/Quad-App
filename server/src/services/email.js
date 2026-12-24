@@ -36,6 +36,7 @@ class Email {
       },
     };
     return nodemailer.createTransport(transOpts);
+    // return nodemailer.createTransport({ jsonTransport: true });
   }
 
   async _send(templateName, subject) {
@@ -59,20 +60,23 @@ class Email {
       html,
     };
 
-    await this._createNewTransport().sendEmail(mailOptions);
+    const info = await this._createNewTransport().sendMail(mailOptions);
+    if (process.env.NODE_ENV !== "production") {
+      console.log(info);
+    }
   }
 
   async sendWelcome() {
     await this._send(
       "welcome",
-      "Welcome to quad, your next generation image manipulation tool.",
+      "Welcome to quad, your next generation qrcode,barcode and image manipulation tool.",
     );
   }
 
   async sendRecovery() {
     await this._send(
       "recovery",
-      `Forgot your email, click the link below to reset password (Valid for 10 minutes)\n ${this.url} \n If you didn't request for this email kindly ignore.`,
+      `Forgot your password, click the link below to reset it (Valid for 10 minutes)\n ${this.url} \n If you didn't request for this email kindly ignore.`,
     );
   }
 }

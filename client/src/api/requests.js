@@ -35,15 +35,15 @@ export const httpDeleteMyAccount = async () =>
 export const changeProfilePhoto = async ({ formData }) =>
   await api.post("/users/change-profile-photo", { formData });
 
-export const forgotPassword = async ({ email }) =>
+export const httpForgotPassword = async ({ email }) =>
   await api.post("/users/forgotPassword", { email });
 
-export const resetPassword = async ({
+export const httpResetPassword = async ({
   resetToken,
   password,
   passwordConfirm,
 }) =>
-  await api.post(`/users/resetPassword/${resetToken}`, {
+  await api.patch(`/users/resetPassword/${resetToken}`, {
     password,
     passwordConfirm,
   });

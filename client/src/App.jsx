@@ -6,6 +6,7 @@ import Home from "./components/pages/home";
 import Login from "./components/pages/login";
 import SignUp from "./components/pages/signup";
 import ForgotPassword from "./components/pages/forgotPassword";
+import ResetPassword from "./components/pages/resetPassword";
 import PageLoader from "./components/sharedUi/loader";
 
 const Dashboard = lazy(() => import("./components/pages/dashboard"));
@@ -26,6 +27,7 @@ function App() {
       <Route path="/signup" element={<SignUp />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/email-sent-success" element={<EmailSent />} />
+      <Route path="/reset-password/:resetToken" element={<ResetPassword />} />
       <Route
         path="/dashboard"
         element={

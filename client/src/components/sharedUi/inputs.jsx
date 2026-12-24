@@ -39,7 +39,9 @@ export function InputSubmit({ value, errorMessage }) {
   return (
     <div className="my-2">
       {[...errorMessage].map((msg) => (
-        <p className="text-red-700 py-1 ">{msg}</p>
+        <p key={msg} className="text-red-700 py-1 ">
+          {msg}
+        </p>
       ))}
 
       <input

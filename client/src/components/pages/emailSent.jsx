@@ -1,10 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 import PageWrapper from "../sharedUi/pageWrapper";
 import GridCenter from "../sharedUi/gridCenter";
 import { ActionBtn } from "../sharedUi/buttons";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 function EmailSent() {
-  const [countdown, setCountDown] = useState("5:00");
+  const [countdown, setCountDown] = useState(30);
+  const handleCountDown = () => {
+    const counterDown = setInterval(() => setCountDown(countdown - 1), 1000);
+    if (countdown <= 0) {
+      return clearInterval(counterDown);
+    }
+  };
+  const navigate = useNavigate();
+  useEffect(() => handleCountDown(), [countdown]);
   return (
     <PageWrapper isBack={false}>
       <GridCenter>
@@ -24,10 +33,17 @@ function EmailSent() {
       </GridCenter>
       <GridCenter>
         <h2 className="text-center text-2xl">Did not receive email?</h2>
-        <p className="text-center text-xl mb-2">Try again in {countdown}</p>
-        <div className="flex justify-center items-center">
-          <ActionBtn text="Resend email " />
-        </div>
+        <p className="text-center text-xl mb-2">
+          Try again in 00:{`${countdown}`.padEnd(2, "0")}
+        </p>
+        {countdown <= 0 && (
+          <div className="flex justify-center items-center">
+            <ActionBtn
+              onClick={() => navigate("/forgot-password")}
+              text="Resend email "
+            />
+          </div>
+        )}
       </GridCenter>
     </PageWrapper>
   );
