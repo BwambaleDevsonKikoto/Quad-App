@@ -15,13 +15,14 @@ function Dashboard() {
     });
   }, []);
   return (
-    <div className="p-2 mt-12">
+    <div className="p-2 mt-12 ">
       <Navbar isLogedIn={true} />
-      <div className="grid grid-cols-1 sm:grid-cols-12">
+      <div className="grid grid-cols-1 sm:grid-cols-12 ">
         <Sidebar />
-        <div className="sm:col-start-2 sm:col-span-11 ">
+        <div className="sm:col-start-2 sm:col-span-11 scrollbar-none">
           <h1 className="max-sm:ps-12 text-2xl text-accent">Dashboard</h1>
-          <div className="max-sm:ps-12 w-full bg-lavender/10 rounded-2xl ">
+
+          <div className="max-sm:ps-12 w-full rounded-2xl ">
             <Outlet />
           </div>
         </div>

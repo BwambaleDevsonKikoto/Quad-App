@@ -1,6 +1,6 @@
 const express = require("express");
-const {profilePhoto}=require("../../middleware/multer")
-const {imageResizer}=require("../../middleware/fileMiddleware")
+const { profilePhoto } = require("../../middleware/multer");
+const { imageResizer } = require("../../middleware/fileMiddleware");
 const usersRouter = express.Router();
 const {
   getAllUsers,
@@ -9,7 +9,7 @@ const {
   updateUser,
   signUp,
   login,
-} = require("../../controllers/v2Controllers/users.controller")
+} = require("../../controllers/v2Controllers/users.controller");
 const {
   isAllowedTo,
   protectRoute,
@@ -19,22 +19,35 @@ const {
   updateMe,
   deleteMe,
   getAccountInfo,
-  changeProfilePhoto} = require("../../services/auth")
-const uploadProfilePhoto=require("../../services/uploadcare")
+  changeProfilePhoto,
+} = require("../../services/auth");
+const uploadProfilePhoto = require("../../services/uploadcare");
 
-usersRouter.post("/signup",signUp);
+usersRouter.post("/signup", signUp);
 usersRouter.post("/login", login);
-usersRouter.get("/my-account", [protectRoute, isAllowedTo("user", "admin")], getAccountInfo)
-usersRouter.post("/forgotPassword", forgotPassword);
+usersRouter.get(
+  "/my-account",
+  [protectRoute, isAllowedTo("user", "admin")],
+  getAccountInfo,
+);
+usersRouter.patch("/updateMe", protectRoute, updateMe);
+usersRouter.patch(
+  "/change-profile-photo",
+  [protectRoute, profilePhoto, imageResizer, uploadProfilePhoto],
+  changeProfilePhoto,
+);
+usersRouter.delete("/deleteMe", protectRoute, deleteMe);
 usersRouter.patch("/updatePassword", protectRoute, updatePassword);
-usersRouter.patch("/updateMe", protectRoute,updateMe)
-usersRouter.patch("/change-profile-photo", [protectRoute, profilePhoto,imageResizer,uploadProfilePhoto ],changeProfilePhoto)
-usersRouter.delete("/deleteMe",protectRoute,deleteMe)
-usersRouter.patch("/resetPassword/:resetToken", protectRoute, resetPassword);
+usersRouter.post("/forgotPassword", forgotPassword);
+usersRouter.patch("/resetPassword/:resetToken", resetPassword);
 
-usersRouter.get("/",[protectRoute,isAllowedTo("admin")],getAllUsers)
-usersRouter.post("/",[protectRoute,isAllowedTo("admin")], createUser);
-usersRouter.delete("/:userId",[protectRoute,isAllowedTo("admin")],deleteUser);
-usersRouter.patch("/:userId",[protectRoute,isAllowedTo("admin")],updateUser)
+usersRouter.get("/", [protectRoute, isAllowedTo("admin")], getAllUsers);
+usersRouter.post("/", [protectRoute, isAllowedTo("admin")], createUser);
+usersRouter.delete(
+  "/:userId",
+  [protectRoute, isAllowedTo("admin")],
+  deleteUser,
+);
+usersRouter.patch("/:userId", [protectRoute, isAllowedTo("admin")], updateUser);
 
 module.exports = usersRouter;

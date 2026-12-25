@@ -1,6 +1,11 @@
-import React from "react";
+import { toast } from "react-toastify";
 import { LinkBtnIcon } from "../sharedUi/buttons";
+import { logout } from "../../redux/reducers/user";
+import { useDispatch, useSelector } from "react-redux";
+
 function Sidebar() {
+  const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.account);
   const subPages = [
     {
       text: " Menu",
@@ -38,6 +43,31 @@ function Sidebar() {
           imgSrc={page.imgSrc}
         />
       ))}
+      {user.role === "admin" && (
+        <LinkBtnIcon
+          key={"quad-Users"}
+          to={"users"}
+          text={"Users"}
+          imgSrc={"/admin/users.svg"}
+        />
+      )}
+      <button
+        onClick={() => {
+          toast.success("Logging out", {
+            autoClose: 1000,
+          });
+          setTimeout(() => dispatch(logout()), 1150);
+        }}
+        type="button"
+        className="cursor-pointer -ms-5 mb-2 flex justify-start items-center text-xl rounded-md px-2 py-1 w-40  hover:bg-lavender/30"
+      >
+        <img
+          src="/logout.svg"
+          alt="logout icon"
+          className=" size-8 shrink-0  bg-lavender/30 p-1 rounded-lg ms-1 me-2"
+        />
+        <span className=" text-red-600">Logout</span>
+      </button>
     </aside>
   );
 }

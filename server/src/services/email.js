@@ -7,9 +7,10 @@ class Email {
   constructor(user, url) {
     this.user = user;
     this.url = url;
-    this.to = process.user.email;
+    this.to = user.email;
     this.from = process.env.EMAIL_FROM;
     this.firstName = user.name.split(" ")[0];
+    this.name = user.name;
   }
 
   _createNewTransport() {
@@ -24,6 +25,7 @@ class Email {
         },
       });
     }
+
     // Send dev
     const transOpts = {
       host: process.env.EMAIL_DEV_HOST,
@@ -34,16 +36,19 @@ class Email {
       },
     };
     return nodemailer.createTransport(transOpts);
+    // return nodemailer.createTransport({ jsonTransport: true });
   }
 
   async _send(templateName, subject) {
     const html = pug.renderFile(
       path.join(__dirname, "..", "views", `${templateName}.pug`),
       {
+        name: this.name,
         userName: this.firstName,
         url: this.url,
         subject,
-        appName:process.env.APP_NAME
+        appName: process.env.APP_NAME,
+        brand: process.env.APP_NAME,
       },
     );
 
@@ -51,24 +56,27 @@ class Email {
       from: this.from,
       to: this.to,
       subject,
-      text: htmlToText.fromString(html),
+      text: htmlToText.htmlToText(html),
       html,
     };
 
-    await this._createNewTransport().sendEmail(mailOptions);
+    const info = await this._createNewTransport().sendMail(mailOptions);
+    if (process.env.NODE_ENV !== "production") {
+      console.log(info);
+    }
   }
 
   async sendWelcome() {
     await this._send(
       "welcome",
-      "Welcome to quad, your next generation image manipulation tool.",
+      "Welcome to quad, your next generation qrcode,barcode and image manipulation tool.",
     );
   }
 
   async sendRecovery() {
     await this._send(
       "recovery",
-      `Forgot your email, click the link below to reset password (Valid for 10 minutes)\n ${this.url} \n If you didn't request for this email kindly ignore.`,
+      `Forgot your password, click the link below to reset it (Valid for 10 minutes)\n ${this.url} \n If you didn't request for this email kindly ignore.`,
     );
   }
 }

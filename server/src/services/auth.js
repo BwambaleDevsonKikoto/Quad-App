@@ -1,8 +1,8 @@
+const crypto = require("crypto");
 const UserModel = require("../models/users.model");
 const catchAsync = require("../utils/catchAsync");
 const AppError = require("../utils/appError");
 const { createToken, verifyToken } = require("../utils/jwt.util");
-const crypto = require("crypto");
 const Email = require("../services/email");
 const sendToken = function (res, user, statusCode = 200) {
   const cookieOpts = {
@@ -27,6 +27,7 @@ const sendToken = function (res, user, statusCode = 200) {
         userName: user.name,
         email: user.email,
         photo: user.photo,
+        role: user.role,
       },
     },
     token,
@@ -46,7 +47,18 @@ const signUp = catchAsync(async function (req, res, next) {
     email,
   });
   const url = `${req.protocol}://${req.get("host")}/me`;
-  await new Email(newUser, url).sendWelcome();
+  try {
+    await new Email(newUser, url).sendWelcome();
+  } catch (err) {
+    console.log(err);
+    return next(
+      new AppError(
+        500,
+        "There was an error sending the welcome email,please login manually.",
+      ),
+    );
+  }
+
   return sendToken(res, newUser, 200);
 });
 
@@ -55,7 +67,9 @@ const login = catchAsync(async function (req, res, next) {
   if (!email || !password)
     return next(new AppError(400, "Please provide the required credentials"));
 
-  const user = await UserModel.findOne({ email }).select("+password");
+  const user = await UserModel.findOne({ email, active: true }).select(
+    "+password",
+  );
 
   if (!user || !(await user.correctPassword(user.password, password)))
     return next(
@@ -80,7 +94,7 @@ const protectRoute = catchAsync(async function (req, res, next) {
 
   const decoded = await verifyToken(token);
 
-  const user = await UserModel.findById(decoded.id);
+  const user = await UserModel.findOne({ _id: decoded.id, active: true });
   if (!user)
     return next(
       new AppError(401, "The user to whom this token belongs does not exist."),
@@ -121,11 +135,10 @@ const forgotPassword = catchAsync(async function (req, res, next) {
   // Generating random reset token
   const resetToken = await user.createPasswordResetToken();
   // Saving previous changes
-  await user.save({ validationBeforeSave: false });
-
+  await user.save({ validateBeforeSave: false });
   try {
     // Emailing user with reset token
-    const resetUrl = `${req.protocol}://${req.get("host")}/api/v2/users/resetPassword/${resetToken}`;
+    const resetUrl = `${process.env.CORS_ORIGIN}/reset-password/${resetToken}`;
     await new Email(user, resetUrl).sendRecovery();
     return res.status(200).json({
       resetToken,
@@ -137,7 +150,7 @@ const forgotPassword = catchAsync(async function (req, res, next) {
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;
     // Saving previous changes
-    await user.save({ validationBeforeSave: false });
+    await user.save({ validateBeforeSave: false });
     return next(
       new AppError(
         500,
@@ -227,7 +240,6 @@ const updateMe = catchAsync(async function (req, res, next) {
     {
       email,
       name,
-      photo: photo ? photo : undefined,
     },
     {
       new: true,

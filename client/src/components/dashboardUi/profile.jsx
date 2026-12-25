@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { toast } from "react-toastify";
 import {
   BiUser,
@@ -8,17 +8,64 @@ import {
 } from "react-icons/bi";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-
+import { httpUpdatePassword, httpDeleteMyAccount } from "../../api/requests";
 import UserInfoPic from "./userInfoPic";
 import { Input, InputSubmit } from "../sharedUi/inputs";
 import { ActionBtn } from "../sharedUi/buttons";
-import { httpUpdatePassword } from "../../api/requests";
 import { logout } from "../../redux/reducers/user";
+
+function Modal({ handleDeleteAcc, handleClose }) {
+  return (
+    <>
+      <div
+        onClick={handleClose}
+        className="cursor-pointer fixed top-0 bottom-0 left-0 right-0 z-60 blur-md bg-charcoal-600/30"
+      ></div>
+      <div className="modal rounded-3xl bg-primary shadow-2xl shadow-charcoal-400 h-50 w-80 z-100 fixed top-[50%] left-[50%] transform-[translate(-50%,-50%)]">
+        <p className="px-4 py-2 text-2xl text-center text-charcoal-900">
+          Are you sure you want to permanently delete your account?
+        </p>
+        <div className="w-full flex justify-center items-center px-3 py-2">
+          <ActionBtn
+            onClick={handleDeleteAcc}
+            styles={
+              "bg-red-600 ms-1 rounded-3xl p-1 my-3 hover:bg-red-700 hover:brightness-125"
+            }
+            text={"Delete my account"}
+          />
+          <ActionBtn
+            onClick={handleClose}
+            styles={"rounded-3xl px-3 py-1 my-3 hover:brightness-125"}
+            text={" Cancel"}
+          />
+        </div>
+      </div>
+    </>
+  );
+}
 function Profile() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
   const handleErrors = (error) => setErrorMessage(error);
+  const [isOpen, setIsOpen] = useState(false);
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+  const handelOpen = () => setIsOpen(true);
+  const handleDeleteAcc = async () => {
+    try {
+      toast.success("Acount deleted.Signing out", { autoClose: 1500 });
+      setTimeout(() => dispatch(logout()), 2000);
+      await httpDeleteMyAccount();
+    } catch (error) {
+      toast.error(
+        `Acount deletion failed \n ${error.message || error.response?.message} `,
+      );
+    } finally {
+      handleClose();
+    }
+  };
   const handleSubmit = async (e) => {
     try {
       e.preventDefault();
@@ -47,8 +94,10 @@ function Profile() {
   const { userName: name, email } = user;
   return (
     <div>
+      {isOpen && (
+        <Modal handleClose={handleClose} handleDeleteAcc={handleDeleteAcc} />
+      )}
       <h2 className="text-xl">
-        {" "}
         <BiUser size={25} className="inline text-accent" />{" "}
         <span>My account</span>
       </h2>
@@ -87,14 +136,20 @@ function Profile() {
           <InputSubmit errorMessage={errorMessage} />
         </form>
       </div>
-      <div className="danger-zone border-t-2 border-red-600">
-        <h5 className="text-2xl text-red-600">Danger zone</h5>
-        <p className="text-xl">
-          This action is destructive and is irreversible.
-        </p>
+      <div className=" grid grid-cols-1 md:grid-cols-3 danger-zone border-t-2 px-4 py-3 border-red-600">
+        <div className="col-span-2">
+          <h5 className="text-2xl text-red-600 ">Danger zone</h5>
+          <p className="text-xl">
+            This action is destructive and irreversible.
+          </p>
+        </div>
+
         <ActionBtn
-          styles={"bg-red-600 rounded-md p-1 my-3"}
+          styles={
+            "bg-red-600 rounded-md p-1 my-3 hover:bg-red-700 hover:brightness-125"
+          }
           text={"Delete account"}
+          onClick={handelOpen}
         />
       </div>
     </div>

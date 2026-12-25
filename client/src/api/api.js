@@ -8,14 +8,14 @@ const api = axios.create({
   baseURL: apiUrl,
   timeout: 10000,
   withCredentials: true,
-  });
+});
 
 function handleRes(res) {
-  console.log(res)
+  console.log(res);
   return res;
 }
 function handleReq(req) {
-  console.log(req)
+  console.log(req);
   return req;
 }
 

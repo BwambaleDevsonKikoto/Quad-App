@@ -1,8 +1,7 @@
 extends base
 
 block preheader
-  | Reset your #{appName || 'YourApp'} password. This link expires in #{expiresIn || '1 hour'}.
--const resetUrl=url
+  | Reset your #{appName || 'Quad'} password. This link expires in #{expiresIn || '1 hour'}.
 block content
   h2(style=s.h2) Reset your password
   p(style=s.p) Hi #{name},
@@ -10,15 +9,15 @@ block content
     | We received a request to reset the password for your account. Click the button below to choose a new one.
 
   div(style=s.btnWrap)
-    +button(resetUrl, 'Reset Password')
+    +button(url, 'Reset Password')
 
   p(style=s.notice)
     | This link will expire in #{expiresIn || '1 hour'}. If you didn’t request a password reset, you can safely ignore this email and your password will stay the same.
 
   p(style=s.small) Button not working? Copy and paste this link into your browser:
   p(style=s.small)
-    a(href=resetUrl style=s.link)= resetUrl
+    a(href=url style=s.link)= url
 
   p(style=s.p) Stay secure,
     br
-    | The #{appName || 'YourApp'} Team
+    | The #{appName || 'Quad'} Team

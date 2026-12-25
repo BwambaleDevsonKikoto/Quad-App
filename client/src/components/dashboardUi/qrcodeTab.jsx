@@ -4,6 +4,7 @@ import FileViewer from "../sharedUi/FileViewer";
 import FileUploader from "../sharedUi/fileUploader";
 import { ActionBtnImgIconSm } from "../sharedUi/buttons";
 import { httpCreateQr, httpScanQr } from "../../api/requests";
+import { handleCopy } from "../../utils/clipboard";
 function QrcodeTab() {
   // create || scan
   const [currentQrTab, setCurrentQrTab] = useState("create");
@@ -12,6 +13,7 @@ function QrcodeTab() {
   );
   const [imgSrc, setImgSrc] = useState("");
   const [formatToGenerate, setFormatToGenerate] = useState("png");
+
   const handleGenerationFormat = (format) => {
     setFormatToGenerate(format);
   };
@@ -25,9 +27,9 @@ function QrcodeTab() {
     console.log("BLOB URL", blobUrl, "Blob", blob);
   };
   const handleQrcodeScannedText = (data) => {
-    console.log(data)
-setQrcodeText(data.qrcCodeText)
-}
+    console.log(data);
+    setQrcodeText(data.qrcCodeText);
+  };
   useEffect(() => {
     return () => {
       URL.revokeObjectURL(imgSrc);
@@ -71,16 +73,22 @@ setQrcodeText(data.qrcCodeText)
         )}
         {currentQrTab === "scan" && (
           <>
-            <FileUploader inputValueText={"Upload and scan"}  handleHttpReq={httpScanQr} handleHttpRes={handleQrcodeScannedText} />
+            <FileUploader
+              inputValueText={"Upload and scan"}
+              handleHttpReq={httpScanQr}
+              handleHttpRes={handleQrcodeScannedText}
+            />
             <div className="p-5  size-80 w-auto">
               <h2 className="text-2xl mb-2">Qrcode scanned information</h2>
               <div className="w-full rounded-xl bg-accent/25 p-3 border-2 border-lavender">
-              <p className="qr-code-text text-xl w-full">
-                {qrcodeText}
-                </p>
-
+                <p className="qr-code-text text-xl w-full">{qrcodeText}</p>
               </div>
-              <button className="ms-auto bg-accent  text-primary py-1 px-2  text-xl rounded-3xl my-2 cursor-pointer hover:bg-green-500 duration-100 active:scale-95" >Copy</button>
+              <button
+                onClick={() => handleCopy(qrcodeText)}
+                className="ms-auto bg-accent  text-primary py-1 px-2  text-xl rounded-3xl my-2 cursor-pointer hover:bg-green-500 duration-100 active:scale-95"
+              >
+                Copy
+              </button>
             </div>
           </>
         )}
