@@ -37,7 +37,7 @@ function Login() {
       setTimeout(() => handleLogin(navigate, dispatch, data.user), 2000);
     } catch (error) {
       toast.error("Logging in failed!");
-      handleErrors(error.response.data?.message);
+      handleErrors(error.response?.data?.message || error.message);
     }
   };
   return (

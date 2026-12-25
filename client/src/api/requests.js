@@ -32,8 +32,12 @@ export const httpUpdatePassword = async ({
 export const httpDeleteMyAccount = async () =>
   await api.delete("/users/deleteMe");
 
-export const changeProfilePhoto = async ({ formData }) =>
-  await api.post("/users/change-profile-photo", { formData });
+export const httpChangeProfilePhoto = async (formData, uploadTrack) =>
+  await api.post("/users/change-profile-photo", formData, {
+    onUploadProgress: (e) => {
+      if (e.total) uploadTrack?.(Math.round((e.loaded * 100) / e.total));
+    },
+  });
 
 export const httpForgotPassword = async ({ email }) =>
   await api.post("/users/forgotPassword", { email });
