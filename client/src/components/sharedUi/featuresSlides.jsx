@@ -9,21 +9,21 @@ function FeaturesSlides() {
       imgSrc: "/features/qr-code.svg",
       imgAlt: "qr-code",
       description:
-        " Odit veniam ipsam tempore animi culpa? Cupiditate asperiores fuga eligendi -idexpedita.",
+        "Create and scan qrcodes all in one place with ease with just a few clicks. ",
     },
     {
       title: "Images",
       imgSrc: "/features/image-manipulation.svg",
       imgAlt: "image mnipulation",
       description:
-        " tempore animi culpa? Cupiditate asperiores fuga eligendi idexpedita.",
+        "Resize images to various sizes, convert image format to various formats and enhance them.",
     },
     {
       title: "Barcode",
       imgSrc: "/features/barcode.svg",
       imgAlt: "barcode",
       description:
-        "Lorem ipsum dolor sit amet consectetur adipisicing elit. adipisicing elit adipisicing elit.  ",
+        "Create barcodes for your use cases in various formats such as png ans svgs  ",
     },
   ];
   return (
@@ -35,7 +35,7 @@ function FeaturesSlides() {
           breakpoints={{
             360: { slidesPerView: 1, spaceBetween: 0 },
             480: { slidesPerView: 1, spaceBetween: 0 },
-            640: { slidesPerView: 1, spaceBetween: 0 },
+            640: { slidesPerView: 2, spaceBetween: 0 },
             768: { slidesPerView: 2, spaceBetween: 0 },
             1024: { slidesPerView: 3, spaceBetween: 0 },
             1280: { slidesPerView: 3, spaceBetween: 0 },

@@ -9,9 +9,9 @@ function Features() {
           Get your hands on the best quad has to offer wholly.
         </h1>
         <p className="text-xl py-1 px-4 text-center ">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae, sint
-          atque temporibus delectus maiores porro perspiciatis at dolores
-          tempora et.
+          Explore all tools needed for your business labes, designs and posters
+          by using qrcodes, barcodes to store extra information such as links
+          and product information.
         </p>
         <FeaturesSlides />
         <div className=" flex justify-center items-center sm:col-span-4 sm:col-start-2">
