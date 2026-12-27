@@ -1,20 +1,19 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, current } from "@reduxjs/toolkit";
 
 const initialThemeState = {
-  theme: "light",
+  theme: {
+    currentTheme: "",
+  },
 };
 
 const themeSlice = createSlice({
   name: "theme",
   initialState: initialThemeState,
   reducers: {
-    goDark(prevState, action) {
-      prevState.theme = "dark";
-    },
-    golight() {
-      prevState.theme = "light";
+    changeTheme(prevState, action) {
+      prevState.currentTheme = action.payload;
     },
   },
 });
-export const { goDark, golight } = themeSlice.actions;
+export const { changeTheme } = themeSlice.actions;
 export default themeSlice.reducer;

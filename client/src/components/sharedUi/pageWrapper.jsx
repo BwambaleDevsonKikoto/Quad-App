@@ -16,7 +16,7 @@ function PageWrapper({ children, title, description, isBack = true }) {
         </div>
         <h1 className="text-4xl px-3 text-center text-accent my-3">{title}</h1>
         <p className="text-xl mb-2 text-center">{description}</p>
-        <div className="p-3 rounded-2xl bg-lavender/20">{children}</div>
+        <div className="p-3 rounded-2xl ">{children}</div>
 
         {isBack && (
           <ActionBtn
