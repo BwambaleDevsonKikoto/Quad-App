@@ -27,11 +27,6 @@ function Sidebar() {
       imgSrc: "/nav/explore.svg",
       link: "explore",
     },
-    {
-      text: "Settings",
-      imgSrc: "/nav/settings.svg",
-      link: "settings",
-    },
   ];
   return (
     <aside className="z-40 bg-primary fixed top-12 left-0 bottom-0 w-12 hover:w-40 overflow-x-clip duration-300 p-3 border-r-2 border-lavender">

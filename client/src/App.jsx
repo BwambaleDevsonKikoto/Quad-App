@@ -15,7 +15,6 @@ const UsersPage = lazy(() => import("./components/admin/usersPage"));
 import EmailSent from "./components/pages/emailSent";
 import Explore from "./components/dashboardUi/explore";
 import Profile from "./components/dashboardUi/profile";
-import Settings from "./components/dashboardUi/settings";
 import Menu from "./components/dashboardUi/menu";
 import ProtectedRoute from "./components/auth/protectedRoute";
 import AdminProtectedRoute from "./components/auth/adminProtectedRoute";
@@ -79,7 +78,6 @@ function App() {
         <Route index element={<Menu />} />
         <Route path="explore" element={<Explore />} />
         <Route path="profile" element={<Profile />} />
-        <Route path="settings" element={<Settings />} />
         <Route
           path="users"
           element={

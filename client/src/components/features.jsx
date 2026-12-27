@@ -1,7 +1,9 @@
 import React from "react";
 import FeaturesSlides from "./sharedUi/featuresSlides";
 import { LinkBtn } from "./sharedUi/buttons";
+import { useSelector } from "react-redux";
 function Features() {
+  const { isLoggedin } = useSelector((state) => state.account);
   return (
     <section className="mt-12">
       <section id="features" className="py-16 px-8">
@@ -14,9 +16,11 @@ function Features() {
           and product information.
         </p>
         <FeaturesSlides />
-        <div className=" flex justify-center items-center sm:col-span-4 sm:col-start-2">
-          <LinkBtn to="signup" text="Get started now!" />
-        </div>
+        {!isLoggedin && (
+          <div className=" flex justify-center items-center sm:col-span-4 sm:col-start-2">
+            <LinkBtn to="signup" text="Get started now!" />
+          </div>
+        )}
       </section>
     </section>
   );
