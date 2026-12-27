@@ -52,5 +52,3 @@ export function InputSubmit({ value, errorMessage }) {
     </div>
   );
 }
-
-export default InputText;
