@@ -5,7 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 
 function Sidebar() {
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.account);
+  const { account, theme } = useSelector((state) => state);
+  const { user } = account;
   const subPages = [
     {
       text: " Menu",
@@ -29,7 +30,9 @@ function Sidebar() {
     },
   ];
   return (
-    <aside className="z-40 bg-primary fixed top-12 left-0 bottom-0 w-12 hover:w-40 overflow-x-clip duration-300 p-3 border-r-2 border-lavender">
+    <aside
+      className={`z-40 ${theme.currentTheme === "light" ? "bg-primary" : "bg-charcoal-700"} fixed top-12 left-0 bottom-0 w-12 hover:w-40 overflow-x-clip duration-300 p-3 border-r-2 border-lavender`}
+    >
       {subPages.map((page) => (
         <LinkBtnIcon
           key={page.text + "subpage"}

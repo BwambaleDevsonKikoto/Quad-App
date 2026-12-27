@@ -17,8 +17,8 @@ class Email {
     if (process.env.NODE_ENV === "production") {
       // Production emails
       return nodemailer.createTransport({
-        service: process.env.EMAIL_PROD_HOST,
-        port: process.env.EMAIL_PROD_PORT,
+        host: process.env.EMAIL_PROD_HOST,
+        port: Number(process.env.EMAIL_PROD_PORT),
         auth: {
           user: process.env.EMAIL_PROD_USERNAME,
           pass: process.env.EMAIL_PROD_PASSWORD,
@@ -29,7 +29,7 @@ class Email {
     // Send dev
     const transOpts = {
       host: process.env.EMAIL_DEV_HOST,
-      port: process.env.EMAIL_DEV_PORT,
+      port: Number(process.env.EMAIL_DEV_PORT),
       auth: {
         user: process.env.EMAIL_DEV_USERNAME,
         password: process.env.EMAIL_DEV_PASSWORD,
