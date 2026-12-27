@@ -20,10 +20,10 @@ function Header() {
         </div>
         <div className=" col-span-6 sm:col-start-2 sm:col-span-3">
           <p className="text-2xl text-center my-3">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Placeat
-            consequuntur quaerat fuga autem tempore ab natus obcaecati culpa
-            aperiam! Odit saepe, voluptas quas perferendis officiis perspiciatis
-            nulla! Delectus, et itaque reprehenderit quam culpa, facere quo
+            Change the way you share information with quad through use of 2
+            dimension and 1 dimension technoloies such as barcodes and qrcodes
+            that store precise information such as links and product related
+            data in asimple and easy way to access with just a scan.
           </p>
           <a
             href="#features"

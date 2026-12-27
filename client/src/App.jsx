@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 import NotFound from "./components/pages/notFound";
 import Home from "./components/pages/home";
@@ -15,11 +15,48 @@ const UsersPage = lazy(() => import("./components/admin/usersPage"));
 import EmailSent from "./components/pages/emailSent";
 import Explore from "./components/dashboardUi/explore";
 import Profile from "./components/dashboardUi/profile";
-import Settings from "./components/dashboardUi/settings";
 import Menu from "./components/dashboardUi/menu";
 import ProtectedRoute from "./components/auth/protectedRoute";
 import AdminProtectedRoute from "./components/auth/adminProtectedRoute";
+import { useDispatch, useSelector } from "react-redux";
+import { changeTheme } from "./redux/reducers/theme";
 function App() {
+  const { currentTheme } = useSelector((state) => state.theme);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const body = document.querySelector("body");
+    const isDarkMode = window.matchMedia("(prefers-color-scheme:dark)");
+
+    switch (currentTheme) {
+      case "light":
+        body.classList.remove("dark");
+        break;
+      case "dark":
+        body.classList.add("dark");
+
+        break;
+      default:
+        if (isDarkMode.matches) {
+          dispatch(changeTheme("dark"));
+        } else {
+          dispatch(changeTheme("light"));
+        }
+        break;
+    }
+    const handleAutoTheme = (e) => {
+      if (e.matches) {
+        dispatch(changeTheme("dark"));
+      } else {
+        dispatch(changeTheme("light"));
+      }
+    };
+
+    // OS-monitoring
+    isDarkMode.addEventListener("change", handleAutoTheme);
+    return () => {
+      isDarkMode.removeEventListener("change", handleAutoTheme);
+    };
+  }, [currentTheme]);
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -41,7 +78,6 @@ function App() {
         <Route index element={<Menu />} />
         <Route path="explore" element={<Explore />} />
         <Route path="profile" element={<Profile />} />
-        <Route path="settings" element={<Settings />} />
         <Route
           path="users"
           element={
